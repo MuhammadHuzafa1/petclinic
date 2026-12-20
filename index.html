@@ -1,0 +1,2911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JUNAID PETS CLINIC — Management & Billing Suite (Live Demo)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+:root {
+  --bg: #F6F8FA;
+  --surface: #FFFFFF;
+  --surface-muted: #F1F5F9;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --muted: #64748B;
+  --primary: #0D9488;
+  --primary-dark: #0F766E;
+  --primary-soft: #CCFBF1;
+  --accent: #F97316;
+  --accent-soft: #FFEDD5;
+  --indigo: #4F46E5;
+  --danger: #EF4444;
+  --danger-soft: #FEE2E2;
+  --warning: #F59E0B;
+  --warning-soft: #FEF3C7;
+  --success: #10B981;
+  --success-soft: #D1FAE5;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 270px;
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  overflow-y: auto;
+  z-index: 30;
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.12);
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.25) 0%, rgba(15, 118, 110, 0.15) 100%);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.logo-icon {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #14B8A6, #0D9488);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; color: #fff;
+  flex-shrink: 0;
+}
+.sidebar-logo h2 { font-size: 14.5px; font-weight: 800; letter-spacing: 0.4px; color: #fff; }
+.sidebar-logo span { font-size: 11px; color: #5EEAD4; display: block; margin-top: 2px; }
+
+.nav-group {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94A3B8;
+  font-weight: 700;
+  padding: 12px 12px 6px;
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  color: #CBD5E1;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; transform: translateX(2px); }
+.nav-btn.active {
+  background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px -4px rgba(13, 148, 136, 0.5);
+}
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.badge {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.badge-danger { background: #EF4444; color: #fff; }
+
+/* MAIN WRAPPER */
+.main {
+  margin-left: 270px;
+  flex: 1;
+  padding: 22px 28px 40px;
+  max-width: calc(100vw - 270px);
+}
+
+/* DECENT CLINIC HEADER BANNER */
+.clinic-banner {
+  background: linear-gradient(120deg, #FFFFFF 0%, #F0FDFA 60%, #CCFBF1 100%);
+  border: 1px solid #99F6E4;
+  border-radius: 20px;
+  padding: 18px 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.clinic-banner::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 6px;
+  background: linear-gradient(180deg, #0D9488, #F97316);
+}
+.clinic-identity h1 {
+  font-size: 23px;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.clinic-tagline {
+  display: inline-block;
+  background: #0D9488;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-top: 5px;
+  letter-spacing: 0.3px;
+}
+.clinic-meta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #334155;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-weight: 500;
+}
+.banner-actions { display: flex; align-items: center; gap: 10px; }
+.section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.section-bar h2 { font-size: 18px; font-weight: 800; color: #1E293B; }
+
+.section { display: none; animation: slideUp 0.25s ease; }
+.section.active { display: block; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* CARDS & KPI GRIDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.card-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #0F172A;
+}
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+.kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.kpi-top { display: flex; justify-content: space-between; align-items: center; }
+.kpi-icon {
+  width: 38px; height: 38px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 800;
+  background: var(--primary-soft); color: var(--primary-dark);
+}
+.kpi.success .kpi-icon { background: var(--success-soft); color: #065F46; }
+.kpi.danger .kpi-icon { background: var(--danger-soft); color: #991B1B; }
+.kpi.accent .kpi-icon { background: var(--accent-soft); color: #9A3412; }
+.kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-val { font-size: 25px; font-weight: 900; margin-top: 8px; font-variant-numeric: tabular-nums; color: #0F172A; }
+.kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* FORMS & BUTTONS */
+label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 11px;
+  font-size: 13.5px;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  transition: all 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14); }
+.btn {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+.btn:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: linear-gradient(135deg, #0D9488, #0F766E); color: #fff; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25); }
+.btn-accent { background: linear-gradient(135deg, #F97316, #EA580C); color: #fff; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25); }
+.btn-indigo { background: linear-gradient(135deg, #4F46E5, #4338CA); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+.btn-outline { background: #fff; border: 1px solid #CBD5E1; color: #1E293B; }
+.btn-outline:hover { background: var(--surface-muted); }
+.btn-danger { background: var(--danger-soft); color: var(--danger); }
+.btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+/* PILL TABS */
+.pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.pill-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+.pill-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+.pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25); }
+
+/* TABLES */
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  background: #F8FAFC;
+  text-align: left;
+  padding: 11px 13px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  font-weight: 800;
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFC; }
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-block;
+}
+.st-paid { background: var(--success-soft); color: #065F46; }
+.st-partial { background: var(--warning-soft); color: #92400E; }
+.st-unpaid { background: var(--danger-soft); color: #991B1B; }
+
+.dyn-row { display: grid; grid-template-columns: 2.2fr 0.8fr 1fr auto; gap: 10px; margin-bottom: 8px; align-items: center; }
+
+/* CHARTS */
+.chart-container { position: relative; height: 250px; width: 100%; }
+
+/* MODALS & THERMAL RECEIPT */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: 20px;
+  max-width: 490px;
+  width: 100%;
+  max-height: 94vh;
+  overflow-y: auto;
+  padding: 22px;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3);
+}
+.receipt-paper {
+  border: 1.5px dashed #64748B;
+  padding: 20px 18px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  font-family: "Courier New", Courier, monospace;
+  color: #0F172A;
+  font-size: 12.5px;
+}
+.receipt-paper h3 { text-align: center; font-size: 18px; font-weight: 900; letter-spacing: 0.6px; }
+.receipt-tagline { text-align: center; font-size: 11px; font-weight: 700; margin-top: 2px; }
+.receipt-center { text-align: center; font-size: 11px; margin-top: 2px; color: #334155; }
+.receipt-hr { border-top: 1px dashed #94A3B8; margin: 10px 0; }
+.receipt-row { display: flex; justify-content: space-between; margin: 4px 0; gap: 8px; }
+.receipt-disclaimer {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #CBD5E1;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* STATEMENT HEADER FOR PRINT */
+.statement-header {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #0F172A;
+  color: #fff;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 99;
+  display: none;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  border-left: 4px solid #14B8A6;
+}
+
+@media (max-width: 900px) {
+  .sidebar { position: static; width: 100%; }
+  .main { margin-left: 0; max-width: 100%; }
+  body { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- DARK MODERN SIDEBAR -->
+<aside class="sidebar">
+<div class="sidebar-logo">
+<div class="logo-icon">🐾</div>
+<div>
+<h2>JUNAID PETS CLINIC</h2>
+<span>Pet Care &amp; Veterinary POS</span>
+</div>
+</div>
+
+<div class="nav-card">
+<div class="nav-group">Executive Overview</div>
+<button class="nav-btn active" onclick="switchTab('dashboard', this)">
+<span class="nav-left"><span>♦️</span> <span>Dashboard</span></span>
+<span class="badge">Live</span>
+</button>
+</div>
+<div class="nav-card">
+<div class="nav-group">Clinic Operations</div>
+<button class="nav-btn" onclick="switchTab('billing', this)">
+<span class="nav-left"><span>🧾</span> <span>Common Billing (POS)</span></span>
+</button>
+<button class="nav-btn" onclick="switchTab('patients', this)">
+<span class="nav-left"><span>🐕</span> <span>Patients &amp; History</span></span>
+<span class="badge" id="nav-patient-count">0</span>
+</button>
+<button class="nav-btn" onclick="switchTab('today', this)">
+<span class="nav-left"><span>📅</span> <span>Today's Visits &amp; Bills</span></span>
+<span class="badge" id="nav-today-count">0</span>
+</button>
+</div>
+<div class="nav-card">
+<div class="nav-group">Accounts &amp; Statements</div>
+<button class="nav-btn" onclick="switchTab('pending', this)">
+<span class="nav-left"><span>⏳</span> <span>Pending Dues</span></span>
+<span class="badge badge-danger" id="nav-pending-count">0</span>
+</button>
+<button class="nav-btn" onclick="switchTab('tracking', this)">
+<span class="nav-left"><span>📈</span> <span>Financial Statements</span></span>
+</button>
+<button class="nav-btn" onclick="switchTab('reports', this)">
+<span class="nav-left"><span>📑</span> <span>Department Reports</span></span>
+</button>
+</div>
+<div class="nav-card">
+<div class="nav-group">Clinic Utilities</div>
+<button class="nav-btn" onclick="switchTab('inventory', this)">
+<span class="nav-left"><span>📦</span> <span>Independent Inventory</span></span>
+</button>
+<button class="nav-btn" onclick="switchTab('backup', this)">
+<span class="nav-left"><span>💾</span> <span>Backup &amp; Restore</span></span>
+</button>
+</div>
+
+</aside>
+
+<!-- MAIN WORKSPACE -->
+<main class="main">
+<!-- DECENT CLINIC HEADER BANNER -->
+<header class="clinic-banner">
+<div class="clinic-identity">
+<h1><span class="welcome">WELCOME</span> <span class="clinic-tagline">In the best interest of your pet care</span></h1>
+<div class="clinic-meta">
+<span>📍 Adjacent to Leopard Courier Near Gol Chakkar Hall Road, Sahiwal</span>
+<span>📞 0306-4629198</span>
+</div>
+</div>
+<div class="banner-actions">
+<button class="btn btn-outline" onclick="switchTab('tracking', document.querySelectorAll('.nav-btn')[5])">📄 Statements</button>
+<button class="btn btn-primary" onclick="startFreshBill()">+ Create New Bill</button>
+</div>
+</header>
+
+<div class="section-bar">
+<h2 id="page-title">Clinic Executive Dashboard</h2>
+<span id="live-clock" style="font-size:12.5px; color:var(--muted); font-weight:600;"></span>
+</div>
+
+<!-- 1. DASHBOARD -->
+<section id="sec-dashboard" class="section active">
+<div class="grid-4">
+<div class="kpi">
+<div class="kpi-top"><span class="kpi-label">Total Billed Revenue</span><span class="kpi-icon">💰</span></div>
+<div class="kpi-val" id="dash-billed">Rs. 0</div>
+<div class="kpi-sub" id="dash-inv-count">0 total invoices</div>
+</div>
+<div class="kpi success">
+<div class="kpi-top"><span class="kpi-label">Cash Collected</span><span class="kpi-icon">✅</span></div>
+<div class="kpi-val" id="dash-received">Rs. 0</div>
+<div class="kpi-sub">Actual received amount</div>
+</div>
+<div class="kpi danger">
+<div class="kpi-top"><span class="kpi-label">Pending Receivables</span><span class="kpi-icon">⌛</span></div>
+<div class="kpi-val" id="dash-pending">Rs. 0</div>
+<div class="kpi-sub" id="dash-pending-inv">0 unpaid/partial bills</div>
+</div>
+<div class="kpi accent">
+<div class="kpi-top"><span class="kpi-label">Registered Patients</span><span class="kpi-icon">📝</span></div>
+<div class="kpi-val" id="dash-pets">0</div>
+<div class="kpi-sub">Active pet medical profiles</div>
+</div>
+</div>
+
+<div class="grid-2">
+<div class="card">
+<div class="card-title">
+<span>📈 7-Day Revenue &amp; Cashflow Trend</span>
+<span style="font-size:11.5px; color:var(--muted);">Hover bars/points for exact Rs.</span>
+</div>
+<div class="chart-container"><canvas id="chart-revenue-trend"></canvas></div>
+</div>
+<div class="card">
+<div class="card-title">
+<span>📊 Department Revenue Breakdown</span>
+<span style="font-size:11.5px; color:var(--muted);">Consult • Treatment • Meds • Acc</span>
+</div>
+<div class="chart-container"><canvas id="chart-dept-doughnut"></canvas></div>
+</div>
+</div>
+
+<div class="grid-2">
+<div class="card">
+<div class="card-title">
+<span>Recent Clinic &amp; Counter Invoices</span>
+<button class="btn btn-outline btn-sm" onclick="switchTab('today', document.querySelectorAll('.nav-btn')[3])">View Today's Bills</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Invoice #</th><th>Patient / Owner</th><th>Total</th><th>Status</th><th>Receipt</th></tr>
+</thead>
+<tbody id="dash-recent-table"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">
+<span>Pending Dues Watchlist</span>
+<button class="btn btn-outline btn-sm" onclick="switchTab('pending', document.querySelectorAll('.nav-btn')[4])">Manage All Dues</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Invoice #</th><th>Owner</th><th>Due Amount</th><th>Action</th></tr>
+</thead>
+<tbody id="dash-pending-table"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 2. COMMON BILLING (POS) -->
+<section id="sec-billing" class="section">
+<div class="card">
+<div class="card-title">
+<span>Select Billing Mode</span>
+<span id="linked-patient-banner" style="font-size:12.5px; color:var(--primary-dark); background:var(--primary-soft); padding:4px 10px; border-radius:8px; display:none;"></span>
+</div>
+<div class="pill-bar">
+<button type="button" class="pill-btn active" id="mode-clinical" onclick="setBillMode('clinical')">🩺 Full Clinic Visit </button>
+<button type="button" class="pill-btn" id="mode-med-only" onclick="setBillMode('med-only')">💊 Medicine Only </button>
+<button type="button" class="pill-btn" id="mode-acc-only" onclick="setBillMode('acc-only')"> 🛍️ Accessories Only </button>
+<button type="button" class="pill-btn" id="mode-med-acc" onclick="setBillMode('med-acc')">💊 Medicine ➕ 🛍️ Accessories</button>
+</div>
+
+<form id="billing-form" onsubmit="saveInvoice(event)">
+<input type="hidden" id="bill-patient-id" />
+<input type="hidden" id="bill-owner-id" />
+
+<div id="patient-fields-box" class="grid-3" style="margin-bottom:14px;">
+<div>
+<label>Pet / Patient Name *</label>
+<input type="text" id="bill-pet-name" placeholder="e.g. Simba" />
+</div>
+<div>
+<label>Species</label>
+<input type="text" id="bill-species" list="list-species" placeholder="Dog, Cat..." />
+</div>
+<div>
+<label>Breed</label>
+<input type="text" id="bill-breed" list="list-breed" placeholder="Persian, German Shepherd..." />
+</div>
+<div>
+<label>Gender</label>
+<select id="bill-gender">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+</div>
+<div>
+<label>Age </label>
+<input type="text" id="bill-age" placeholder="e.g. 1 year 2 months / 3 weeks" />
+</div>
+<div>
+<label>Doctor Name </label>
+<input type="text" id="bill-doctor" list="list-doctor" placeholder="Type doctor name..." autocomplete="off" />
+</div>
+</div>
+
+<div class="grid-3" style="margin-bottom:18px;">
+<div>
+<label>Owner / Customer Name *</label>
+<input type="text" id="bill-owner-name" required placeholder="Owner full name" />
+</div>
+<div>
+<label>Contact Number *</label>
+<input type="text" id="bill-owner-phone" required placeholder="03XX-XXXXXXX" />
+</div>
+<div>
+<label>Address (Optional)</label>
+<input type="text" id="bill-owner-address" placeholder="Sahiwal..." />
+<input type="email" id="bill-owner-email" class="" placeholder="Owner email (optional)" style="margin-top:8px">
+</div>
+</div>
+
+<!-- Clinical Consultation & Treatment -->
+<div id="clinical-fields-box" style="background:var(--surface-muted); padding:16px; border-radius:14px; margin-bottom:16px;">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+<strong>Clinical Consultation &amp; Treatment</strong>
+<button type="button" id="btn-consult-toggle" class="btn btn-primary btn-sm" onclick="toggleConsultation()">Consultation: ON (Rs. 700)</button>
+</div>
+<div class="grid-3">
+<div>
+<label>Treatment Name</label>
+<input type="text" id="bill-treatment-name" list="list-treatment" placeholder="e.g. Vaccination, Surgery" />
+</div>
+<div>
+<label>Treatment Details (Optional)</label>
+<input type="text" id="bill-treatment-desc" placeholder="Procedure notes..." />
+</div>
+<div>
+<label>Treatment Fee (Rs.)</label>
+<input type="number" id="bill-treatment-amount" min="0" value="0" oninput="recalculateBill()" />
+</div>
+</div>
+</div>
+
+<!-- Medicines -->
+<div id="medicine-fields-box" style="border:1px solid var(--border); padding:16px; border-radius:14px; margin-bottom:16px;">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+<strong>Medicines</strong>
+<button type="button" class="btn btn-outline btn-sm" onclick="addMedicineRow()">+ Add More Medicine</button>
+</div>
+<div id="medicine-rows"></div>
+</div>
+
+<!-- Accessories -->
+<div id="accessory-fields-box" style="border:1px solid var(--border); padding:16px; border-radius:14px; margin-bottom:16px;">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+<strong>Pet Accessories</strong>
+<button type="button" class="btn btn-outline btn-sm" onclick="addAccessoryRow()">+ Add More Accessory</button>
+</div>
+<div id="accessory-rows"></div>
+</div>
+
+<!-- Totals -->
+<div class="grid-2" style="background:#F8FAFC; border:1px solid var(--border); padding:16px; border-radius:14px;">
+<div>
+<div class="grid-2" style="margin-bottom:10px;">
+<div>
+<label>Confess (%)</label>
+<input type="number" id="bill-discount-pct" min="0" max="100" value="0" oninput="recalculateBill()" />
+</div>
+<div>
+<label>Paid Amount (Rs.) *</label>
+<input type="number" id="bill-paid-amount" min="0" value="0" oninput="recalculateBill()" required />
+</div>
+</div>
+<button type="button" class="btn btn-outline btn-sm" onclick="fillFullPayment()">Mark Full Paid</button>
+<button type="button" class="btn btn-outline btn-sm" id="btn-payment-method">💵 Cash</button>
+</div>
+
+<div style="font-size:13.5px;">
+<div class="receipt-row"><span>Consultation + Treatment:</span><strong id="sum-clinical">Rs. 700</strong></div>
+<div class="receipt-row"><span>Confess Amount:</span><strong id="sum-discount" style="color:var(--primary);">- Rs. 0</strong></div>
+<div class="receipt-row"><span>Medicines + Accessories:</span><strong id="sum-items">Rs. 0</strong></div>
+<div class="receipt-hr"></div>
+<div class="receipt-row" style="font-size:16px;"><span>Grand Total:</span><strong id="sum-grand">Rs. 700</strong></div>
+<div class="receipt-row"><span>Remaining Due:</span><strong id="sum-due" style="color:var(--danger);">Rs. 700</strong></div>
+</div>
+</div>
+
+<div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+<button type="button" class="btn btn-outline" onclick="startFreshBill()">Reset Form</button>
+<button type="submit" id="save-bill-btn" class="btn btn-primary">Save Invoice &amp; Generate Receipt</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- 3. PATIENTS & HISTORY -->
+<section id="sec-patients" class="section">
+<div class="card">
+<div class="card-title"><span>Search Existing Patients &amp; Owners</span></div>
+<input type="text" id="patient-search-input" placeholder="Search by Patient Name or Owner Name (e.g. Simba, Usman)..." oninput="renderPatientSearch()" />
+<div class="table-wrap" style="margin-top:14px;">
+<table>
+<thead>
+<tr>
+<th>Patient ID</th>
+<th>Pet Name</th>
+<th>Species / Breed</th>
+<th>Gender / Age</th>
+<th>Owner Name</th>
+<th>Contact</th>
+<th>Last Visit</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="patient-search-tbody"></tbody>
+</table>
+</div>
+</div>
+
+<div id="patient-history-panel" class="card" style="display:none; border:2px solid var(--primary);">
+<div class="card-title">
+<span id="hist-header-title">Patient Medical &amp; Billing History</span>
+<button class="btn btn-accent" onclick="createNewBillFromHistory()">+ Create New Bill (Keep Profile, Blank Treatment/Meds)</button> <button class="btn btn-danger" onclick="deleteProfile()">Delete Profile</button>
+</div>
+<div id="hist-profile-grid" class="grid-4" style="margin-bottom:14px;"></div>
+<h4 style="margin-bottom:10px; font-size:14px;">Previous Visits, Treatments, Medicines &amp; Invoices (Reference Only)</h4>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Date</th><th>Invoice #</th><th>Doctor</th><th>Treatment</th><th>Medicines &amp; Accessories</th><th>Total</th><th>Status</th><th>Receipt</th></tr>
+</thead>
+<tbody id="hist-visits-tbody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 4. TODAY'S VISITS -->
+<section id="sec-today" class="section">
+<div class="grid-4">
+<div class="kpi"><div class="kpi-label">Today's Invoices</div><div class="kpi-val" id="tod-count">0</div></div>
+<div class="kpi"><div class="kpi-label">Today's Billed</div><div class="kpi-val" id="tod-billed">Rs. 0</div></div>
+<div class="kpi success"><div class="kpi-label">Today's Received</div><div class="kpi-val" id="tod-received">Rs. 0</div></div>
+<div class="kpi danger"><div class="kpi-label">Today's Remaining</div><div class="kpi-val" id="tod-due">Rs. 0</div></div>
+</div>
+<div class="card">
+<div class="card-title"><span>All Bills Created Today</span></div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Invoice #</th><th>Mode</th><th>Patient</th><th>Owner</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th><th>Actions</th></tr>
+</thead>
+<tbody id="today-tbody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 5. PENDING DUES -->
+<section id="sec-pending" class="section">
+<div class="card">
+<div class="card-title">
+<span>Pending Payments &amp; Outstanding Balances</span>
+<input type="text" id="pending-search" style="max-width:260px;" placeholder="Search owner, pet or invoice..." oninput="renderPendingDues()" />
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Invoice #</th><th>Patient</th><th>Owner &amp; Contact</th><th>Date</th><th>Total</th><th>Paid</th><th>Remaining Due</th><th>Actions</th></tr>
+</thead>
+<tbody id="pending-tbody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 6. FINANCIAL STATEMENTS -->
+<section id="sec-tracking" class="section">
+<div class="card">
+<div class="card-title no-print">
+<span>Financial Statement Generator (Daily, Weekly, Monthly &amp; Custom)</span>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<button class="btn btn-outline btn-sm" onclick="exportTrackingCSV()">📥 Download CSV / Excel</button>
+<button class="btn btn-primary btn-sm" onclick="printStatement()">🖨️ Print / Save PDF Statement</button>
+</div>
+</div>
+
+<div class="pill-bar no-print">
+<button class="pill-btn active" id="trk-all" onclick="setTrackingPeriod('all')">All Statements</button>
+<button class="pill-btn" id="trk-daily" onclick="setTrackingPeriod('daily')">Daily Statement (Today)</button>
+<button class="pill-btn" id="trk-weekly" onclick="setTrackingPeriod('weekly')">Weekly Statement (Last 7 Days)</button>
+<button class="pill-btn" id="trk-monthly" onclick="setTrackingPeriod('monthly')">Monthly Statement (This Month / 30d)</button>
+</div>
+
+<div class="grid-3 no-print" style="max-width:650px; margin-bottom:16px;">
+<div>
+<label>Select Month (Quick Monthly Statement)</label>
+<input type="month" id="trk-month" onchange="setTrackingPeriod('month-picker')" />
+</div>
+<div>
+<label>Custom From Date</label>
+<input type="date" id="trk-from" onchange="setTrackingPeriod('custom')" />
+</div>
+<div>
+<label>Custom To Date</label>
+<input type="date" id="trk-to" onchange="setTrackingPeriod('custom')" />
+</div>
+</div>
+
+<!-- Formal Printable Statement Header -->
+<div class="statement-header">
+<div>
+<strong style="font-size:15px; color:#0F172A;">JUNAID PETS CLINIC — FINANCIAL STATEMENT</strong>
+<div style="font-size:12px; color:#475569;" id="stmt-period-label">Period: All Recorded Transactions</div>
+</div>
+<div style="text-align:right; font-size:12px; color:#475569;">
+<div>Adjacent to Leopard Courier Near Gol Chakkar Hall Road, Sahiwal</div>
+<div>Phone: 0306-4629198 • Generated: <span id="stmt-gen-date"></span></div>
+</div>
+</div>
+
+<div class="grid-4">
+<div class="kpi"><div class="kpi-label">Statement Billed</div><div class="kpi-val" id="trk-billed">Rs. 0</div></div>
+<div class="kpi success"><div class="kpi-label">Cash Received</div><div class="kpi-val" id="trk-received">Rs. 0</div></div>
+<div class="kpi danger"><div class="kpi-label">Pending Balance</div><div class="kpi-val" id="trk-due">Rs. 0</div></div>
+<div class="kpi accent"><div class="kpi-label">Total Invoices</div><div class="kpi-val" id="trk-count">0</div></div>
+</div>
+
+<!-- Department Sub-Totals inside Statement -->
+<div class="grid-4" style="margin-bottom:16px;">
+<div style="background:#F8FAFC; border:1px solid var(--border); padding:10px 14px; border-radius:12px; font-size:12.5px;">
+<span style="color:var(--muted);">Consultation Total:</span> <strong id="stmt-consult">Rs. 0</strong>
+</div>
+<div style="background:#F8FAFC; border:1px solid var(--border); padding:10px 14px; border-radius:12px; font-size:12.5px;">
+<span style="color:var(--muted);">Treatment Total:</span> <strong id="stmt-treat">Rs. 0</strong>
+</div>
+<div style="background:#F8FAFC; border:1px solid var(--border); padding:10px 14px; border-radius:12px; font-size:12.5px;">
+<span style="color:var(--muted);">Medicines Total:</span> <strong id="stmt-med">Rs. 0</strong>
+</div>
+<div style="background:#F8FAFC; border:1px solid var(--border); padding:10px 14px; border-radius:12px; font-size:12.5px;">
+<span style="color:var(--muted);">Accessories Total:</span> <strong id="stmt-acc">Rs. 0</strong>
+</div>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Date</th><th>Invoice #</th><th>Patient / Owner</th><th>Consult</th><th>Treatment</th><th>Medicines</th><th>Accessories</th><th>Confess</th><th>Billed</th><th>Received</th><th>Due</th><th class="no-print">Action</th></tr>
+</thead>
+<tbody id="tracking-tbody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 7. DEPARTMENT REPORTS -->
+<section id="sec-reports" class="section">
+<div class="card">
+<div class="card-title"><span>Departmental Sales &amp; Clinical Reports</span></div>
+<div class="pill-bar">
+<button class="pill-btn active" id="rep-treatments" onclick="setReportTab('treatments')">Treatment Reports</button>
+<button class="pill-btn" id="rep-medicines" onclick="setReportTab('medicines')">Medicine Sales Reports</button>
+<button class="pill-btn" id="rep-accessories" onclick="setReportTab('accessories')">Accessories Sales Reports</button>
+</div>
+<div id="report-summary-box" style="margin-bottom:12px; font-weight:700; color:var(--primary-dark);"></div>
+<div class="table-wrap">
+<table>
+<thead id="report-thead"></thead>
+<tbody id="report-tbody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 8. INDEPENDENT INVENTORY -->
+<section id="sec-inventory" class="section">
+<div class="card">
+<div class="card-title">
+<span>Independent Inventory Utility (Strictly Isolated from Billing)</span>
+<button type="button" id="inv-cancel-edit" class="btn btn-outline btn-sm" style="display:none;" onclick="resetInventoryForm()">Cancel Edit</button>
+</div>
+<form id="inventory-form" onsubmit="saveInventoryRecord(event)">
+<input type="hidden" id="inv-edit-id" />
+<div class="grid-4" style="margin-bottom:12px;">
+<div>
+<label>Category *</label>
+<select id="inv-category">
+<option value="medicine">Medicine Inventory</option>
+<option value="accessory">Accessories Inventory</option>
+</select>
+</div>
+<div>
+<label>Item Name *</label>
+<input type="text" id="inv-name" required placeholder="e.g. Amoxicillin / Cat Sand" />
+</div>
+<div>
+<label>Strength / Weight</label>
+<input type="text" id="inv-strength" placeholder="e.g. 500mg / 5kg" />
+</div>
+<div>
+<label>Quantity *</label>
+<input type="number" id="inv-qty" required min="0" value="1" />
+</div>
+<div>
+<label>Purchase Price (Rs.)</label>
+<input type="number" id="inv-purchase" min="0" value="0" />
+</div>
+<div>
+<label>Sale Price / MRP (Rs.)</label>
+<input type="number" id="inv-sale" min="0" value="0" />
+</div>
+<div>
+<label>Mfg. Date</label>
+<input type="date" id="inv-mfg" />
+</div>
+<div>
+<label>Expiry Date</label>
+<input type="date" id="inv-exp" />
+</div>
+</div>
+<button type="submit" id="inv-submit-btn" class="btn btn-primary">Save to Local Inventory</button>
+</form>
+</div>
+
+<div class="card">
+<div class="card-title">
+<div class="pill-bar" style="margin:0;">
+<button class="pill-btn active" id="inv-tab-med" onclick="setInventoryTab('medicine')">Medicines Stock</button>
+<button class="pill-btn" id="inv-tab-acc" onclick="setInventoryTab('accessory')">Accessories Stock</button>
+</div>
+<input type="text" id="inv-search" style="max-width:240px;" placeholder="Search inventory..." oninput="renderInventory()" />
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Item Name</th><th>Strength/Wt</th><th>Qty</th><th>Purchase</th><th>Sale MRP</th><th>Expiry</th><th>Actions</th></tr>
+</thead>
+<tbody id="inventory-tbody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- 9. BACKUP & RESTORE -->
+<section id="sec-backup" class="section">
+<div class="card">
+<div class="card-title"><span>Local Database Backup &amp; Restore</span></div>
+<p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">
+Download a complete JSON backup of JUNAID PETS CLINIC records to a USB drive or local folder, or restore from an existing backup file. (Demo Mode stores changes in your browser's localStorage.)
+</p>
+<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+<button class="btn btn-primary" onclick="downloadBackup()">Download Database Backup (.json)</button>
+<label class="btn btn-accent" style="margin:0; cursor:pointer;">Merge Backup (Add Missing Records Only)<input type="file" accept=".json" style="display:none" onchange="mergeBackup(event)"></label>
+<label class="btn btn-outline" style="margin:0; cursor:pointer;">
+Restore From Backup File
+<input type="file" accept=".json" style="display:none;" onchange="restoreBackup(event)" />
+</label>
+<button class="btn btn-danger" onclick="resetDemoData()">Reset to Sample Clinic Data</button>
+</div>
+</div>
+</section>
+</main>
+
+<!-- INVOICE / VISIT DETAILS (internal review) -->
+<div id="visitDetailsModal" class="modal-backdrop">
+<div class="modal-box" style="max-width:780px;">
+<h3 id="vd-title" style="margin:0 0 4px;">Visit Details</h3>
+<div id="vd-body"></div>
+<div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+<button type="button" class="btn btn-outline btn-sm" id="vd-receipt">Open Receipt</button>
+<button type="button" class="btn btn-primary btn-sm" onclick="closeModal('visitDetailsModal')">Close</button>
+</div>
+</div>
+</div>
+
+<!-- RECEIPT MODAL WITH SAVE AS IMAGE -->
+<div id="receipt-modal" class="modal-backdrop">
+<div class="modal-box">
+<div id="receipt-printable" class="receipt-paper">
+<h3>JUNAID PETS CLINIC</h3>
+<div class="receipt-tagline">In the best interest of your pet care</div>
+<div class="receipt-center">Adjacent to Leopard Courier Near Gol Chakkar Hall Road, Sahiwal</div>
+<div class="receipt-center">Phone: 0306-4629198</div>
+<div class="receipt-hr"></div>
+<div id="receipt-body"></div>
+<div class="receipt-disclaimer">
+Report only for treatment Purpose, not valid as court evidence
+</div>
+</div>
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; justify-content:space-between;">
+<button class="btn btn-primary btn-sm" onclick="printReceipt()">🖨️ Print / PDF</button>
+<button class="btn btn-indigo btn-sm" onclick="saveReceiptAsImage()">🖼️ Save Image</button>
+<button class="btn btn-accent btn-sm" onclick="shareWhatsApp()">💬 WhatsApp</button>
+<button class="btn btn-danger btn-sm" onclick="deleteActiveReceipt()">🗑️ Delete Bill</button>
+<button class="btn btn-outline btn-sm" onclick="closeModal('receipt-modal')">Close</button>
+</div>
+</div>
+</div>
+
+<!-- COLLECT DUE MODAL -->
+<div id="due-modal" class="modal-backdrop">
+<div class="modal-box" style="max-width:380px;">
+<h3 style="margin-bottom:10px; font-size:16px;">Record Balance Payment</h3>
+<p id="due-modal-info" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></p>
+<label>Amount Received Now (Rs.)</label>
+<select id="due-method" style="margin-bottom:10px"><option value="Cash">💵 Cash</option><option value="Online">💳 Online</option></select>
+<input type="number" id="due-pay-input" min="1" style="margin-bottom:14px;" />
+<div style="display:flex; gap:8px; justify-content:flex-end;">
+<button class="btn btn-outline btn-sm" onclick="closeModal('due-modal')">Cancel</button>
+<button class="btn btn-primary btn-sm" onclick="submitDuePayment()">Save Payment</button>
+</div>
+</div>
+</div>
+
+<!-- AUTOCOMPLETE DATALISTS -->
+<datalist id="list-species"></datalist>
+<datalist id="list-breed"></datalist>
+<datalist id="list-doctor"></datalist>
+<datalist id="list-treatment"></datalist>
+<datalist id="list-medicine"></datalist>
+<datalist id="list-accessory"></datalist>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'junaid_pets_clinic_demo_v1';
+let db = null;
+let consultationSelected = true;
+let currentBillMode = 'clinical';
+let selectedPatientId = null;
+let activeReceiptInvoice = null;
+let activeDueInvoiceId = null;
+let currentTrackingPeriod = 'all';
+let currentReportTab = 'treatments';
+let currentInventoryTab = 'medicine';
+let revenueChartInstance = null;
+let deptChartInstance = null;
+
+function getTodayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function getOffsetISO(daysAgo) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function createSeedData() {
+  const today = getTodayISO();
+  const d1 = getOffsetISO(1);
+  const d2 = getOffsetISO(2);
+  const d4 = getOffsetISO(4);
+  const d6 = getOffsetISO(6);
+  const d12 = getOffsetISO(12);
+  return {
+    last_invoice_seq: 7,
+    owners: [
+      { id: 'OWN-101', owner_name: 'Usman Tariq', phone: '0300-7412589', address: 'Farid Town, Sahiwal', email: 'usman@example.com' },
+      { id: 'OWN-102', owner_name: 'Ayesha Kamran', phone: '0321-6549870', address: 'Shadman Town, Sahiwal', email: 'ayesha@example.com' },
+      { id: 'OWN-103', owner_name: 'Bilal Ahmad', phone: '0333-9871234', address: 'High Street, Sahiwal', email: '' },
+      { id: 'OWN-104', owner_name: 'Hamza Raza', phone: '0301-4455667', address: 'Civil Lines, Sahiwal', email: '' }
+    ],
+    patients: [
+      { id: 'PET-1001', owner_id: 'OWN-101', patient_name: 'Simba', species: 'Dog', breed: 'German Shepherd', gender: 'Male', age: '1 year 4 months', last_visit: today },
+      { id: 'PET-1002', owner_id: 'OWN-102', patient_name: 'Milo', species: 'Cat', breed: 'Persian', gender: 'Female', age: '8 months', last_visit: today },
+      { id: 'PET-1003', owner_id: 'OWN-103', patient_name: 'Bella', species: 'Dog', breed: 'Labrador Retriever', gender: 'Female', age: '2 years', last_visit: d2 },
+      { id: 'PET-1004', owner_id: 'OWN-104', patient_name: 'Rocky', species: 'Dog', breed: 'Rottweiler', gender: 'Male', age: '3 years', last_visit: d4 }
+    ],
+    invoices: [
+      {
+        id: 'INV-2026-001', mode: 'clinical', payment_method: 'Cash', cash_paid: 4500, online_paid: 0, date: today, time: '10:30 AM',
+        patient_id: 'PET-1001', owner_id: 'OWN-101', pet_name: 'Simba', owner_name: 'Usman Tariq', owner_phone: '0300-7412589',
+        doctor_name: 'Dr. Junaid Shahid', consultation_fee: 700,
+        treatment_name: 'Vaccination (DHPPiL) & Deworming', treatment_desc: 'Annual booster', treatment_amount: 2500,
+        medicines: [{ name: 'Multivitamin Syrup', qty: 1, amount: 850 }],
+        accessories: [{ name: 'Nylon Collar', qty: 1, amount: 450 }],
+        discount_pct: 0, discount_amount: 0, total_amount: 4500, paid_amount: 4500, remaining_amount: 0, status: 'Paid'
+      },
+      {
+        id: 'INV-2026-002', mode: 'clinical', payment_method: 'Online', cash_paid: 0, online_paid: 2500, date: today, time: '12:15 PM',
+        patient_id: 'PET-1002', owner_id: 'OWN-102', pet_name: 'Milo', owner_name: 'Ayesha Kamran', owner_phone: '0321-6549870',
+        doctor_name: 'Dr. Junaid Shahid', consultation_fee: 700,
+        treatment_name: 'Dental Scaling & Ear Cleaning', treatment_desc: 'Tartar removal', treatment_amount: 3000,
+        medicines: [{ name: 'Meloxicam Drops', qty: 1, amount: 600 }],
+        accessories: [],
+        discount_pct: 10, discount_amount: 370, total_amount: 3930, paid_amount: 2500, remaining_amount: 1430, status: 'Partial'
+      },
+      {
+        id: 'INV-2026-003', mode: 'acc-only', payment_method: 'Cash', cash_paid: 1800, online_paid: 0, date: d1, time: '04:00 PM',
+        patient_id: null, owner_id: 'OWN-103', pet_name: '', owner_name: 'Bilal Ahmad', owner_phone: '0333-9871234',
+        doctor_name: '', consultation_fee: 0, treatment_name: '', treatment_desc: '', treatment_amount: 0,
+        medicines: [], accessories: [{ name: 'Bentonite Cat Sand 5kg', qty: 2, amount: 1800 }],
+        discount_pct: 0, discount_amount: 0, total_amount: 1800, paid_amount: 1800, remaining_amount: 0, status: 'Paid'
+      },
+      {
+        id: 'INV-2026-004', mode: 'clinical', payment_method: 'Online', cash_paid: 0, online_paid: 3600, date: d2, time: '11:20 AM',
+        patient_id: 'PET-1003', owner_id: 'OWN-103', pet_name: 'Bella', owner_name: 'Bilal Ahmad', owner_phone: '0333-9871234',
+        doctor_name: 'Dr. Junaid Shahid', consultation_fee: 700,
+        treatment_name: 'Skin Allergy & Tick Treatment', treatment_desc: 'Spot-on + anti-allergy', treatment_amount: 2200,
+        medicines: [{ name: 'Amoxicillin 250mg', qty: 2, amount: 700 }],
+        accessories: [],
+        discount_pct: 0, discount_amount: 0, total_amount: 3600, paid_amount: 3600, remaining_amount: 0, status: 'Paid'
+      },
+      {
+        id: 'INV-2026-005', mode: 'clinical', payment_method: 'Cash', cash_paid: 4000, online_paid: 0, date: d4, time: '06:10 PM',
+        patient_id: 'PET-1004', owner_id: 'OWN-104', pet_name: 'Rocky', owner_name: 'Hamza Raza', owner_phone: '0301-4455667',
+        doctor_name: 'Dr. Junaid Shahid', consultation_fee: 700,
+        treatment_name: 'Wound Dressing & Suturing', treatment_desc: 'Paw laceration care', treatment_amount: 3500,
+        medicines: [{ name: 'Antibiotic Spray', qty: 1, amount: 950 }],
+        accessories: [{ name: 'Elizabethan Collar', qty: 1, amount: 850 }],
+        discount_pct: 0, discount_amount: 0, total_amount: 6000, paid_amount: 4000, remaining_amount: 2000, status: 'Partial'
+      },
+      {
+        id: 'INV-2026-006', mode: 'med-only', payment_method: 'Cash', cash_paid: 1500, online_paid: 0, date: d6, time: '01:45 PM',
+        patient_id: null, owner_id: 'OWN-101', pet_name: '', owner_name: 'Usman Tariq', owner_phone: '0300-7412589',
+        doctor_name: '', consultation_fee: 0, treatment_name: '', treatment_desc: '', treatment_amount: 0,
+        medicines: [{ name: 'Drontal Cat Tablet', qty: 3, amount: 1500 }],
+        accessories: [],
+        discount_pct: 0, discount_amount: 0, total_amount: 1500, paid_amount: 1500, remaining_amount: 0, status: 'Paid'
+      },
+      {
+        id: 'INV-2026-007', mode: 'clinical', payment_method: 'Online', cash_paid: 0, online_paid: 2450, date: d12, time: '05:15 PM',
+        patient_id: 'PET-1001', owner_id: 'OWN-101', pet_name: 'Simba', owner_name: 'Usman Tariq', owner_phone: '0300-7412589',
+        doctor_name: 'Dr. Junaid Shahid', consultation_fee: 700,
+        treatment_name: 'General Health Checkup', treatment_desc: 'Routine wellness exam', treatment_amount: 1000,
+        medicines: [{ name: 'Calcium Syrup', qty: 1, amount: 750 }],
+        accessories: [],
+        discount_pct: 0, discount_amount: 0, total_amount: 2450, paid_amount: 2450, remaining_amount: 0, status: 'Paid'
+      }
+    ],
+    inventory: [
+      { id: 'INV-ITEM-1', category: 'medicine', name: 'Amoxicillin 250mg', strength: '250mg', qty: 40, purchase: 25, sale: 35, mfg: '2026-01-10', exp: '2028-01-10' },
+      { id: 'INV-ITEM-2', category: 'medicine', name: 'Meloxicam Oral Drops', strength: '15ml', qty: 18, purchase: 420, sale: 600, mfg: '2026-02-01', exp: '2027-11-30' },
+      { id: 'INV-ITEM-3', category: 'accessory', name: 'Bentonite Cat Sand', strength: '5kg', qty: 25, purchase: 650, sale: 900, mfg: '2026-03-01', exp: '' }
+    ],
+    catalog: {
+      species: ['Dog', 'Cat', 'Bird', 'Rabbit', 'Parrot'],
+      breed: ['German Shepherd', 'Persian', 'Labrador Retriever', 'Siamese', 'Rottweiler', 'Poodle'],
+      treatment: ['General Checkup', 'Vaccination (DHPPiL)', 'Wound Dressing', 'Dental Scaling', 'Minor Surgery', 'Deworming'],
+      medicine: ['Amoxicillin 250mg', 'Meloxicam Drops', 'Multivitamin Syrup', 'Drontal Cat Tablet', 'Ivermectin Injection'],
+      accessory: ['Bentonite Cat Sand 5kg', 'Nylon Collar', 'Feather Teaser Toy', 'Stainless Steel Bowl', 'Pet Carrier Cage']
+    }
+  };
+}
+
+/* STANDALONE LOCALSTORAGE ENGINE (NO PHP/BACKEND NEEDED) */
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.invoices) && Array.isArray(parsed.patients)) {
+        db = parsed;
+        return;
+      }
+    }
+  } catch (e) {}
+  db = createSeedData();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+}
+function saveDB() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+  refreshAllUI();
+}
+function nextId(list, prefix, start) {
+  const n = list.reduce((m, x) => Math.max(m, parseInt(String(x.id).split('-').pop()) || 0), start);
+  return prefix + String(n + 1).padStart(3, '0');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 3200);
+}
+
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tabId).classList.add('active');
+  if (btnEl) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+  const titles = {
+    dashboard: 'Clinic Executive Dashboard',
+    billing: 'Common Billing & POS Form',
+    patients: 'Patients & Previous Visit History',
+    today: "Today's Visits & Counter Bills",
+    pending: 'Pending Payments & Dues',
+    tracking: 'Financial Statements (Daily / Weekly / Monthly)',
+    reports: 'Departmental Reports',
+    inventory: 'Independent Inventory Utility',
+    backup: 'Local Database Backup & Restore'
+  };
+  document.getElementById('page-title').textContent = titles[tabId] || 'JUNAID PETS CLINIC';
+  refreshAllUI();
+}
+
+function refreshDatalists() {
+  const map = {
+    'list-species': db.catalog.species,
+    'list-breed': db.catalog.breed,
+    'list-doctor': db.catalog.doctor,
+    'list-treatment': db.catalog.treatment,
+    'list-medicine': db.catalog.medicine,
+    'list-accessory': db.catalog.accessory
+  };
+  Object.keys(map).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = map[id].map(v => `<option value="${v}">`).join('');
+  });
+}
+
+function learnCatalog(cat, val) {
+  const clean = (val || '').trim();
+  if (!clean || !db.catalog[cat]) return;
+  if (!db.catalog[cat].some(x => x.toLowerCase() === clean.toLowerCase())) {
+    db.catalog[cat].push(clean);
+  }
+}
+
+/* BILLING WORKFLOW */
+function setBillMode(mode) {
+  currentBillMode = mode;
+  ['clinical', 'med-only', 'acc-only', 'med-acc'].forEach(m => {
+    document.getElementById('mode-' + m).classList.toggle('active', m === mode);
+  });
+  const isClinical = mode === 'clinical';
+  const showMed = mode === 'clinical' || mode === 'med-only' || mode === 'med-acc';
+  const showAcc = mode === 'clinical' || mode === 'acc-only' || mode === 'med-acc';
+
+  document.getElementById('patient-fields-box').style.display = isClinical ? 'grid' : 'none';
+  document.getElementById('clinical-fields-box').style.display = isClinical ? 'block' : 'none';
+  document.getElementById('medicine-fields-box').style.display = showMed ? 'block' : 'none';
+  document.getElementById('accessory-fields-box').style.display = showAcc ? 'block' : 'none';
+
+  consultationSelected = isClinical;
+  updateConsultBtn();
+  if (showMed && document.getElementById('medicine-rows').children.length === 0) addMedicineRow();
+  if (showAcc && document.getElementById('accessory-rows').children.length === 0) addAccessoryRow();
+  recalculateBill();
+}
+
+function toggleConsultation() {
+  consultationSelected = !consultationSelected;
+  updateConsultBtn();
+  recalculateBill();
+}
+
+function updateConsultBtn() {
+  const btn = document.getElementById('btn-consult-toggle');
+  btn.textContent = consultationSelected ? 'Consultation: ON (Rs. 700)' : 'Consultation: OFF (Rs. 0)';
+  btn.className = consultationSelected ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+}
+
+function addMedicineRow() {
+  const row = document.createElement('div');
+  row.className = 'dyn-row med-row';
+  row.innerHTML = `
+  <input type="text" class="m-name" list="list-medicine" placeholder="Medicine name..." />
+  <input type="number" class="m-qty" min="1" value="1" placeholder="Qty" />
+  <input type="number" class="m-amt" min="0" value="0" placeholder="Amount (Rs.)" oninput="recalculateBill()" />
+  <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove(); recalculateBill();">X</button>
+  `;
+  document.getElementById('medicine-rows').appendChild(row);
+}
+
+function addAccessoryRow() {
+  const row = document.createElement('div');
+  row.className = 'dyn-row acc-row';
+  row.innerHTML = `
+  <input type="text" class="a-name" list="list-accessory" placeholder="Accessory name..." />
+  <input type="number" class="a-qty" min="1" value="1" placeholder="Qty" />
+  <input type="number" class="a-amt" min="0" value="0" placeholder="Amount (Rs.)" oninput="recalculateBill()" />
+  <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove(); recalculateBill();">X</button>
+  `;
+  document.getElementById('accessory-rows').appendChild(row);
+}
+
+function recalculateBill() {
+  const consult = (currentBillMode === 'clinical' && consultationSelected) ? 700 : 0;
+  const treat = currentBillMode === 'clinical' ? (parseFloat(document.getElementById('bill-treatment-amount').value) || 0) : 0;
+
+  let medTotal = 0;
+  if (currentBillMode !== 'acc-only') {
+    document.querySelectorAll('.med-row .m-amt').forEach(el => { medTotal += parseFloat(el.value) || 0; });
+  }
+  let accTotal = 0;
+  if (currentBillMode !== 'med-only') {
+    document.querySelectorAll('.acc-row .a-amt').forEach(el => { accTotal += parseFloat(el.value) || 0; });
+  }
+
+  const clinicalSub = consult + treat;
+  const discPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('bill-discount-pct').value) || 0));
+  const itemsSub = medTotal + accTotal;
+  const discAmt = Math.round(((currentBillMode === 'clinical' ? clinicalSub : itemsSub) * discPct) / 100);
+  const grand = Math.max(0, clinicalSub - discAmt + itemsSub);
+  const paid = parseFloat(document.getElementById('bill-paid-amount').value) || 0;
+  const due = Math.max(0, grand - paid);
+
+  document.getElementById('sum-clinical').textContent = 'Rs. ' + clinicalSub.toLocaleString();
+  document.getElementById('sum-discount').textContent = '- Rs. ' + discAmt.toLocaleString();
+  document.getElementById('sum-items').textContent = 'Rs. ' + itemsSub.toLocaleString();
+  document.getElementById('sum-grand').textContent = 'Rs. ' + grand.toLocaleString();
+  document.getElementById('sum-due').textContent = 'Rs. ' + due.toLocaleString();
+}
+
+function fillFullPayment() {
+  const grandText = document.getElementById('sum-grand').textContent.replace(/[^0-9]/g, '');
+  document.getElementById('bill-paid-amount').value = grandText || 0;
+  recalculateBill();
+}
+
+function startFreshBill() {
+  document.getElementById('billing-form').reset();
+  document.getElementById('bill-patient-id').value = '';
+  document.getElementById('bill-owner-id').value = '';
+  document.getElementById('bill-doctor').value = '';
+  const banner = document.getElementById('linked-patient-banner');
+  banner.textContent = '';
+  banner.style.display = 'none';
+  document.getElementById('medicine-rows').innerHTML = '';
+  document.getElementById('accessory-rows').innerHTML = '';
+  setBillMode('clinical');
+  switchTab('billing', document.querySelectorAll('.nav-btn')[1]);
+}
+
+function saveInvoice(e) {
+  e.preventDefault();
+  const isClinical = currentBillMode === 'clinical';
+  const petName = document.getElementById('bill-pet-name').value.trim();
+  const ownerName = document.getElementById('bill-owner-name').value.trim();
+  const ownerPhone = document.getElementById('bill-owner-phone').value.trim();
+  const ownerAddress = document.getElementById('bill-owner-address').value.trim();
+  const species = document.getElementById('bill-species').value.trim() || 'Dog';
+  const breed = document.getElementById('bill-breed').value.trim();
+  const gender = document.getElementById('bill-gender').value;
+  const age = document.getElementById('bill-age').value.trim();
+  const doctorName = document.getElementById('bill-doctor').value.trim();
+  const ownerEmail = document.getElementById('bill-owner-email').value.trim();
+
+  if (isClinical && !petName) {
+    alert('Please enter Pet / Patient Name for a clinic visit.');
+    return;
+  }
+
+  const today = getTodayISO();
+  let ownerId = document.getElementById('bill-owner-id').value;
+  let patientId = document.getElementById('bill-patient-id').value;
+
+  if (!ownerId) {
+    ownerId = nextId(db.owners, 'OWN-', 100);
+    db.owners.push({ id: ownerId, owner_name: ownerName, phone: ownerPhone, address: ownerAddress, email: ownerEmail });
+  }
+
+  if (isClinical) {
+    if (!patientId) {
+      patientId = nextId(db.patients, 'PET-', 1000);
+      db.patients.push({
+        id: patientId,
+        owner_id: ownerId,
+        patient_name: petName,
+        species, breed, gender, age,
+        last_visit: today
+      });
+    } else {
+      const p = db.patients.find(x => x.id === patientId);
+      if (p) {
+        p.last_visit = today;
+        if (age) p.age = age;
+      }
+    }
+  }
+
+  const consult = (isClinical && consultationSelected) ? 700 : 0;
+  const treatName = isClinical ? document.getElementById('bill-treatment-name').value.trim() : '';
+  const treatDesc = isClinical ? document.getElementById('bill-treatment-desc').value.trim() : '';
+  const treatAmt = isClinical ? (parseFloat(document.getElementById('bill-treatment-amount').value) || 0) : 0;
+
+  const medicines = [];
+  if (currentBillMode !== 'acc-only') {
+    document.querySelectorAll('.med-row').forEach(r => {
+      const name = r.querySelector('.m-name').value.trim();
+      const qty = parseInt(r.querySelector('.m-qty').value) || 1;
+      const amount = parseFloat(r.querySelector('.m-amt').value) || 0;
+      if (name) {
+        medicines.push({ name, qty, amount });
+        learnCatalog('medicine', name);
+      }
+    });
+  }
+
+  const accessories = [];
+  if (currentBillMode !== 'med-only') {
+    document.querySelectorAll('.acc-row').forEach(r => {
+      const name = r.querySelector('.a-name').value.trim();
+      const qty = parseInt(r.querySelector('.a-qty').value) || 1;
+      const amount = parseFloat(r.querySelector('.a-amt').value) || 0;
+      if (name) {
+        accessories.push({ name, qty, amount });
+        learnCatalog('accessory', name);
+      }
+    });
+  }
+
+  learnCatalog('species', species);
+  learnCatalog('breed', breed);
+  learnCatalog('doctor', doctorName);
+  learnCatalog('treatment', treatName);
+
+  const clinicalSub = consult + treatAmt;
+  const discPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('bill-discount-pct').value) || 0));
+  const medSum = medicines.reduce((s, x) => s + x.amount, 0);
+  const accSum = accessories.reduce((s, x) => s + x.amount, 0);
+  const discAmt = Math.round(((isClinical ? clinicalSub : medSum + accSum) * discPct) / 100);
+  const total = Math.max(0, clinicalSub - discAmt + medSum + accSum);
+  const paid = parseFloat(document.getElementById('bill-paid-amount').value) || 0;
+  const due = Math.max(0, total - paid);
+  const status = due === 0 ? 'Paid' : (paid > 0 ? 'Partial' : 'Unpaid');
+
+  const newInv = {
+    id: 'INV-' + new Date().getFullYear() + '-' + String(keepSeq() + 1).padStart(3, '0'),
+    mode: currentBillMode,
+    payment_method: currentPaymentMethod,
+    cash_paid: currentPaymentMethod === 'Cash' ? paid : 0,
+    online_paid: currentPaymentMethod === 'Online' ? paid : 0,
+    date: today,
+    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    patient_id: isClinical ? patientId : null,
+    owner_id: ownerId,
+    pet_name: isClinical ? petName : '',
+    pet_species: isClinical ? species : '',
+    pet_breed: isClinical ? breed : '',
+    owner_name: ownerName,
+    owner_phone: ownerPhone,
+    doctor_name: doctorName,
+    owner_email: ownerEmail,
+    consultation_fee: consult,
+    treatment_name: treatName,
+    treatment_desc: treatDesc,
+    treatment_amount: treatAmt,
+    medicines,
+    accessories,
+    discount_pct: discPct,
+    discount_amount: discAmt,
+    total_amount: total,
+    paid_amount: paid,
+    remaining_amount: due,
+    status
+  };
+
+  db.invoices.unshift(newInv);
+  saveDB();
+  showToast('Invoice ' + newInv.id + ' saved successfully!');
+  openReceipt(newInv.id);
+}
+
+/* PATIENT HISTORY WORKFLOW */
+function renderPatientSearch() {
+  const q = (document.getElementById('patient-search-input').value || '').trim().toLowerCase();
+  const tbody = document.getElementById('patient-search-tbody');
+  const filtered = db.patients.filter(p => {
+    const own = db.owners.find(o => o.id === p.owner_id) || {};
+    return !q || p.patient_name.toLowerCase().includes(q) || (own.owner_name || '').toLowerCase().includes(q);
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted);">No matching patients found.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(p => {
+    const own = db.owners.find(o => o.id === p.owner_id) || {};
+    return `
+    <tr>
+    <td><strong>${p.id}</strong></td>
+    <td><strong>${p.patient_name}</strong></td>
+    <td>${p.species} • ${p.breed || '-'}</td>
+    <td>${p.gender} • ${p.age || '-'}</td>
+    <td>${own.owner_name || '-'}</td>
+    <td>${own.phone || '-'}</td>
+    <td>${p.last_visit || '-'}</td>
+    <td><button class="btn btn-primary btn-sm" onclick="openPatientHistory('${p.id}')">Open History</button></td>
+    </tr>
+    `;
+  }).join('');
+}
+
+function openPatientHistory(patientId) {
+  selectedPatientId = patientId;
+  const p = db.patients.find(x => x.id === patientId);
+  if (!p) return;
+  const own = db.owners.find(o => o.id === p.owner_id) || {};
+  const visits = db.invoices.filter(inv => inv.patient_id === patientId);
+
+  document.getElementById('patient-history-panel').style.display = 'block';
+  document.getElementById('hist-header-title').textContent = `Patient Record: ${p.patient_name} (${p.id})`;
+  document.getElementById('hist-profile-grid').innerHTML = `
+  <div class="kpi"><div class="kpi-label">Pet Profile</div><div style="font-weight:700; margin-top:4px;">${p.patient_name} (${p.species} - ${p.breed})</div><div class="kpi-sub">${p.gender} • ${p.age}</div></div>
+  <div class="kpi accent"><div class="kpi-label">Owner Profile</div><div style="font-weight:700; margin-top:4px;">${own.owner_name} (${own.id})</div><div class="kpi-sub">${own.phone} • ${own.address || ''}</div></div>
+  <div class="kpi success"><div class="kpi-label">Total Visits</div><div class="kpi-val">${visits.length}</div></div>
+  <div class="kpi"><div class="kpi-label">Last Visit</div><div style="font-weight:700; margin-top:6px;">${p.last_visit}</div></div>
+  `;
+
+  const tbody = document.getElementById('hist-visits-tbody');
+  if (visits.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No previous invoices for this patient.</td></tr>';
+  } else {
+    tbody.innerHTML = visits.map(v => {
+      const items = [...v.medicines.map(m => `${m.name} (x${m.qty})`), ...v.accessories.map(a => `${a.name} (x${a.qty})`)].join(', ') || '-';
+    return `
+    <tr>
+    <td>${v.date}</td>
+    <td><strong>${v.id}</strong></td>
+    <td>${v.doctor_name || '-'}</td>
+    <td>${v.treatment_name || (v.consultation_fee ? 'Consultation Only' : '-')}</td>
+    <td>${items}</td>
+    <td>Rs. ${v.total_amount.toLocaleString()}</td>
+    <td><span class="status-pill st-${v.status.toLowerCase()}">${v.status}</span></td>
+    <td><button class="btn btn-outline btn-sm" onclick="openReceipt('${v.id}')">Receipt</button> <button class="btn btn-outline btn-sm" onclick="openVisitDetails('${v.id}')">Details</button></td>
+    </tr>
+    `;
+    }).join('');
+  }
+  document.getElementById('patient-history-panel').scrollIntoView({ behavior: 'smooth' });
+}
+
+function createNewBillFromHistory() {
+  if (!selectedPatientId) return;
+  const p = db.patients.find(x => x.id === selectedPatientId);
+  const own = db.owners.find(o => o.id === p.owner_id) || {};
+
+  startFreshBill();
+  setBillMode('clinical');
+  document.getElementById('bill-patient-id').value = p.id;
+  document.getElementById('bill-owner-id').value = own.id;
+  document.getElementById('bill-pet-name').value = p.patient_name;
+  document.getElementById('bill-species').value = p.species;
+  document.getElementById('bill-breed').value = p.breed;
+  document.getElementById('bill-gender').value = p.gender;
+  document.getElementById('bill-age').value = p.age;
+  document.getElementById('bill-owner-name').value = own.owner_name;
+  document.getElementById('bill-owner-phone').value = own.phone;
+  document.getElementById('bill-owner-address').value = own.address || '';
+  document.getElementById('bill-owner-email').value = own.email || '';
+
+  document.getElementById('bill-doctor').value = '';
+  document.getElementById('bill-treatment-name').value = '';
+  document.getElementById('bill-treatment-desc').value = '';
+  document.getElementById('bill-treatment-amount').value = '0';
+  document.getElementById('medicine-rows').innerHTML = '';
+  document.getElementById('accessory-rows').innerHTML = '';
+  addMedicineRow();
+  addAccessoryRow();
+  recalculateBill();
+
+  const banner = document.getElementById('linked-patient-banner');
+  banner.textContent = `Linked Patient: ${p.patient_name} (${p.id}) • Owner: ${own.owner_name} (${own.id})`;
+  banner.style.display = 'inline-block';
+  showToast(`Loaded ${p.patient_name}'s profile. Treatment & medicine fields kept blank for new visit.`);
+}
+
+/* RECEIPT MODAL + SAVE AS IMAGE */
+function openReceipt(invId) {
+  const inv = db.invoices.find(x => x.id === invId);
+  if (!inv) return;
+  activeReceiptInvoice = inv;
+
+  let lines = `
+  <div class="receipt-row"><span>Invoice #:</span><strong>${inv.id}</strong></div>
+  <div class="receipt-row"><span>Date:</span><span>${inv.date} ${inv.time || ''}</span></div>
+  <div class="receipt-row"><span>Owner:</span><span>${inv.owner_name} (${inv.owner_phone})</span></div>
+  `;
+  if (inv.pet_name) {
+    const pObj = db.patients.find(x => x.id === inv.patient_id);
+    const sp = inv.pet_species || (pObj ? pObj.species : '');
+    const br = inv.pet_breed || (pObj ? pObj.breed : '');
+    const spLabel = sp ? `${sp}${br ? ' - ' + br : ''}` : '';
+    lines += `<div class="receipt-row"><span>Patient:</span><span><strong>${inv.pet_name}</strong>${spLabel ? ' (' + spLabel + ')' : ''}</span></div>`;
+    if (inv.patient_id) {
+      lines += `<div class="receipt-row"><span>Patient ID:</span><span>${inv.patient_id}</span></div>`;
+    }
+  }
+  lines += `<div class="receipt-hr"></div>`;
+
+  if (inv.consultation_fee > 0) {
+    lines += `<div class="receipt-row"><span>Consultation Fee</span><span>Rs. ${inv.consultation_fee.toLocaleString()}</span></div>`;
+  }
+  if (inv.treatment_name || inv.treatment_amount > 0) {
+    lines += `<div class="receipt-row"><span>Treatment: ${inv.treatment_name || 'Clinical'}</span><span>Rs. ${inv.treatment_amount.toLocaleString()}</span></div>`;
+  }
+  inv.medicines.forEach(m => {
+    lines += `<div class="receipt-row"><span>Med: ${m.name} (x${m.qty})</span><span>Rs. ${m.amount.toLocaleString()}</span></div>`;
+  });
+  inv.accessories.forEach(a => {
+    lines += `<div class="receipt-row"><span>Acc: ${a.name} (x${a.qty})</span><span>Rs. ${a.amount.toLocaleString()}</span></div>`;
+  });
+
+  lines += `<div class="receipt-hr"></div>`;
+  if (inv.discount_amount > 0) {
+    lines += `<div class="receipt-row"><span>Confess (${inv.discount_pct}%):</span><span>- Rs. ${inv.discount_amount.toLocaleString()}</span></div>`;
+  }
+  lines += `
+  <div class="receipt-row" style="font-size:14.5px;"><strong>GRAND TOTAL:</strong><strong>Rs. ${inv.total_amount.toLocaleString()}</strong></div>
+  <div class="receipt-row"><span>Paid Amount:</span><span>Rs. ${inv.paid_amount.toLocaleString()}</span></div>
+  <div class="receipt-row"><span>Remaining Due:</span><span>Rs. ${inv.remaining_amount.toLocaleString()}</span></div>
+  <div class="receipt-row"><span>Payment Status:</span><strong>${inv.status.toUpperCase()}</strong></div>
+  <div class="receipt-row"><span>Payment Method:</span><strong>${payLabel(inv)}</strong></div>
+  `;
+
+  document.getElementById('receipt-body').innerHTML = lines;
+  document.getElementById('receipt-modal').classList.add('open');
+}
+
+function deleteInvoice(invId) {
+  const inv = db.invoices.find(x => x.id === invId);
+  if (!inv) return;
+  if (!confirm(`Are you sure you want to permanently delete Invoice ${inv.id} (${inv.owner_name} - Rs. ${inv.total_amount.toLocaleString()}) from the database?`)) return;
+  db.invoices = db.invoices.filter(x => x.id !== invId);
+  if (activeReceiptInvoice && activeReceiptInvoice.id === invId) {
+    closeModal('receipt-modal');
+    activeReceiptInvoice = null;
+  }
+  saveDB();
+  showToast(`Invoice ${invId} permanently deleted from database.`);
+}
+
+function deleteActiveReceipt() {
+  if (!activeReceiptInvoice) return;
+  deleteInvoice(activeReceiptInvoice.id);
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function printReceipt() {
+  document.body.classList.add('printing-receipt');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-receipt'), 500);
+}
+
+function saveReceiptAsImage() {
+  const el = document.getElementById('receipt-printable');
+  const invId = activeReceiptInvoice ? activeReceiptInvoice.id : 'Receipt';
+  if (typeof html2canvas !== 'undefined') {
+    html2canvas(el, { scale: 2, backgroundColor: '#FFFFFF' }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = `Junaid_Pets_Clinic_${invId}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Receipt saved as PNG image!');
+    }).catch(() => fallbackCanvasReceipt(invId));
+  } else {
+    fallbackCanvasReceipt(invId);
+  }
+}
+
+function fallbackCanvasReceipt(invId) {
+  const inv = activeReceiptInvoice;
+  if (!inv) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = 560;
+  canvas.height = 680;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#64748B';
+  ctx.setLineDash([6, 4]);
+  ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = 'bold 22px Courier New';
+  ctx.textAlign = 'center';
+  ctx.fillText('JUNAID PETS CLINIC', canvas.width / 2, 56);
+  ctx.font = '13px Courier New';
+  ctx.fillText('In the best interest of your pet care', canvas.width / 2, 78);
+  ctx.fillText('Near Gol Chakkar Hall Road, Sahiwal | 0306-4629198', canvas.width / 2, 98);
+
+  ctx.textAlign = 'left';
+  let y = 140;
+  const addLine = (txt) => { ctx.fillText(txt, 36, y); y += 26; };
+  addLine(`Invoice #: ${inv.id}   Date: ${inv.date}`);
+  addLine(`Owner: ${inv.owner_name} (${inv.owner_phone})`);
+  if (inv.pet_name) {
+    const pObj = db.patients.find(x => x.id === inv.patient_id);
+    const sp = inv.pet_species || (pObj ? pObj.species : '');
+    addLine(`Patient: ${inv.pet_name}${sp ? ' (' + sp + ')' : ''} [${inv.patient_id}]`);
+  }
+  y += 8;
+  if (inv.consultation_fee > 0) addLine(`Consultation Fee: Rs. ${inv.consultation_fee}`);
+  if (inv.treatment_name) addLine(`Treatment (${inv.treatment_name}): Rs. ${inv.treatment_amount}`);
+  inv.medicines.forEach(m => addLine(`Med: ${m.name} x${m.qty} = Rs. ${m.amount}`));
+  inv.accessories.forEach(a => addLine(`Acc: ${a.name} x${a.qty} = Rs. ${a.amount}`));
+  y += 10;
+  ctx.font = 'bold 16px Courier New';
+  addLine(`GRAND TOTAL: Rs. ${inv.total_amount}`);
+  ctx.font = '14px Courier New';
+  addLine(`Paid: Rs. ${inv.paid_amount} | Due: Rs. ${inv.remaining_amount} (${inv.status})`);
+  addLine(`Payment Method: ${payLabel(inv)}`);
+
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 12px Courier New';
+  ctx.fillText('Report only for treatment Purpose, not valid as court evidence', canvas.width / 2, canvas.height - 36);
+
+  const link = document.createElement('a');
+  link.download = `Junaid_Pets_Clinic_${invId}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('Receipt saved as PNG image!');
+}
+
+function shareWhatsApp() {
+  if (!activeReceiptInvoice) return;
+  const inv = activeReceiptInvoice;
+  const phone = inv.owner_phone.replace(/[^0-9]/g, '');
+  const waPhone = phone.startsWith('0') ? '92' + phone.slice(1) : phone;
+  const text = `JUNAID PETS CLINIC - Invoice ${inv.id}%0ADate: ${inv.date}%0AOwner: ${inv.owner_name}%0ATotal: Rs. ${inv.total_amount}%0APaid: Rs. ${inv.paid_amount}%0ADue: Rs. ${inv.remaining_amount}%0AStatus: ${inv.status}`;
+  window.open(`https://wa.me/${waPhone}?text=${text}`, '_blank');
+}
+
+/* PENDING DUES */
+function renderPendingDues() {
+  const q = (document.getElementById('pending-search').value || '').trim().toLowerCase();
+  const list = db.invoices.filter(inv => inv.remaining_amount > 0 && (!q || inv.owner_name.toLowerCase().includes(q) || (inv.pet_name || '').toLowerCase().includes(q) || inv.id.toLowerCase().includes(q)));
+  const tbody = document.getElementById('pending-tbody');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted);">No pending dues! All invoices are settled.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(inv => `
+  <tr>
+  <td><strong>${inv.id}</strong></td>
+  <td>${inv.pet_name || 'Counter Sale'}</td>
+  <td>${inv.owner_name}<br><small style="color:var(--muted);">${inv.owner_phone}</small></td>
+  <td>${inv.date}</td>
+  <td>Rs. ${inv.total_amount.toLocaleString()}</td>
+  <td>Rs. ${inv.paid_amount.toLocaleString()}</td>
+  <td><strong style="color:var(--danger);">Rs. ${inv.remaining_amount.toLocaleString()}</strong></td>
+  <td>
+  <button class="btn btn-primary btn-sm" onclick="openDueModal('${inv.id}')">Collect Due</button>
+  <button class="btn btn-outline btn-sm" onclick="openReceipt('${inv.id}')">Receipt</button>
+  <button class="btn btn-outline btn-sm" onclick="openVisitDetails('${inv.id}')">Details</button>
+  </td>
+  </tr>
+  `).join('');
+}
+
+function openDueModal(invId) {
+  const inv = db.invoices.find(x => x.id === invId);
+  if (!inv) return;
+  activeDueInvoiceId = invId;
+  document.getElementById('due-modal-info').textContent = `Invoice ${inv.id} (${inv.owner_name}) — Remaining Balance: Rs. ${inv.remaining_amount.toLocaleString()}`;
+  document.getElementById('due-pay-input').value = inv.remaining_amount;
+  document.getElementById('due-pay-input').max = inv.remaining_amount;
+  document.getElementById('due-modal').classList.add('open');
+}
+
+function submitDuePayment() {
+  const inv = db.invoices.find(x => x.id === activeDueInvoiceId);
+  if (!inv) return;
+  const addAmt = parseFloat(document.getElementById('due-pay-input').value) || 0;
+  if (addAmt <= 0 || addAmt > inv.remaining_amount) {
+    alert('Please enter a valid payment amount up to Rs. ' + inv.remaining_amount);
+    return;
+  }
+  inv.paid_amount += addAmt; applyDueMethod(inv, addAmt);
+  inv.remaining_amount = Math.max(0, inv.total_amount - inv.paid_amount);
+  inv.status = inv.remaining_amount === 0 ? 'Paid' : 'Partial';
+  closeModal('due-modal');
+  saveDB();
+  showToast(`Recorded Rs. ${addAmt.toLocaleString()} payment for ${inv.id}`);
+}
+
+/* FINANCIAL STATEMENTS */
+function setTrackingPeriod(p) {
+  currentTrackingPeriod = p;
+  ['all', 'daily', 'weekly', 'monthly'].forEach(k => {
+    const btn = document.getElementById('trk-' + k);
+    if (btn) btn.classList.toggle('active', k === p);
+  });
+  renderTracking();
+}
+
+function parseLocalDate(isoStr) {
+  const parts = (isoStr || '').split('-');
+  if (parts.length !== 3) return new Date(isoStr);
+  return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+}
+
+function getFilteredTrackingInvoices() {
+  const todayStr = getTodayISO();
+  const todayDate = parseLocalDate(todayStr);
+  let label = 'Period: All Recorded Transactions';
+
+  const list = db.invoices.filter(inv => {
+    const invDate = parseLocalDate(inv.date);
+    if (currentTrackingPeriod === 'all') {
+      label = 'Period: All Recorded Transactions';
+      return true;
+    }
+    if (currentTrackingPeriod === 'daily') {
+      label = `Daily Statement — Date: ${todayStr}`;
+      return inv.date === todayStr;
+    }
+    if (currentTrackingPeriod === 'weekly') {
+      const diffDays = Math.floor((todayDate - invDate) / (1000 * 60 * 60 * 24));
+      label = `Weekly Statement — Last 7 Days (${getOffsetISO(6)} to ${todayStr})`;
+      return diffDays >= 0 && diffDays <= 6;
+    }
+    if (currentTrackingPeriod === 'monthly') {
+      const diffDays = Math.floor((todayDate - invDate) / (1000 * 60 * 60 * 24));
+      label = `Monthly Statement — Last 30 Days (${getOffsetISO(29)} to ${todayStr})`;
+      return diffDays >= 0 && diffDays <= 29;
+    }
+    if (currentTrackingPeriod === 'month-picker') {
+      const ym = document.getElementById('trk-month').value;
+      label = `Monthly Statement — Month: ${ym || 'All'}`;
+      return !ym || inv.date.startsWith(ym);
+    }
+    if (currentTrackingPeriod === 'custom') {
+      const from = document.getElementById('trk-from').value;
+      const to = document.getElementById('trk-to').value;
+      label = `Custom Statement — ${from || 'Start'} to ${to || 'Present'}`;
+      if (from && inv.date < from) return false;
+      if (to && inv.date > to) return false;
+      return true;
+    }
+    return true;
+  });
+
+  const lblEl = document.getElementById('stmt-period-label');
+  if (lblEl) lblEl.textContent = label;
+  const genEl = document.getElementById('stmt-gen-date');
+  if (genEl) genEl.textContent = todayStr;
+  return list;
+}
+
+function renderTracking() {
+  const list = getFilteredTrackingInvoices();
+  let billed = 0, received = 0, due = 0;
+  let cSum = 0, tSum = 0, mSumTotal = 0, aSumTotal = 0;
+
+  list.forEach(i => {
+    billed += i.total_amount;
+    received += i.paid_amount;
+    due += i.remaining_amount;
+    cSum += i.consultation_fee;
+    tSum += i.treatment_amount;
+    mSumTotal += i.medicines.reduce((s, x) => s + x.amount, 0);
+    aSumTotal += i.accessories.reduce((s, x) => s + x.amount, 0);
+  });
+
+  document.getElementById('trk-billed').textContent = 'Rs. ' + billed.toLocaleString();
+  document.getElementById('trk-received').textContent = 'Rs. ' + received.toLocaleString();
+  document.getElementById('trk-due').textContent = 'Rs. ' + due.toLocaleString();
+  document.getElementById('trk-count').textContent = list.length;
+
+  document.getElementById('stmt-consult').textContent = 'Rs. ' + cSum.toLocaleString();
+  document.getElementById('stmt-treat').textContent = 'Rs. ' + tSum.toLocaleString();
+  document.getElementById('stmt-med').textContent = 'Rs. ' + mSumTotal.toLocaleString();
+  document.getElementById('stmt-acc').textContent = 'Rs. ' + aSumTotal.toLocaleString();
+
+  document.getElementById('tracking-tbody').innerHTML = list.map(i => {
+    const mSum = i.medicines.reduce((s, x) => s + x.amount, 0);
+    const aSum = i.accessories.reduce((s, x) => s + x.amount, 0);
+    return `
+    <tr>
+    <td>${i.date}</td>
+    <td><strong>${i.id}</strong></td>
+    <td>${i.pet_name ? i.pet_name + ' / ' : ''}${i.owner_name}</td>
+    <td>Rs. ${i.consultation_fee}</td>
+    <td>Rs. ${i.treatment_amount}</td>
+    <td>Rs. ${mSum}</td>
+    <td>Rs. ${aSum}</td>
+    <td>Rs. ${i.discount_amount}</td>
+    <td><strong>Rs. ${i.total_amount}</strong></td>
+    <td style="color:var(--primary-dark); font-weight:700;">Rs. ${i.paid_amount}</td>
+    <td style="color:var(--danger); font-weight:700;">Rs. ${i.remaining_amount}</td>
+    <td class="no-print"><button class="btn btn-outline btn-sm" onclick="openReceipt('${i.id}')">Receipt</button> <button class="btn btn-outline btn-sm" onclick="openVisitDetails('${i.id}')">Details</button> <button class="btn btn-danger btn-sm" onclick="deleteInvoice('${i.id}')">Del</button></td>
+    </tr>
+    `;
+  }).join('') || '<tr><td colspan="12" style="text-align:center; color:var(--muted);">No records found in this statement period.</td></tr>';
+}
+
+function printStatement() {
+  document.body.classList.remove('printing-receipt');
+  window.print();
+}
+
+function exportTrackingCSV() {
+  const list = getFilteredTrackingInvoices();
+  const lines = ['Date,Invoice,Patient,Owner,Consultation,Treatment,Medicines,Accessories,Confess,Billed,Received,Due,Status'];
+  list.forEach(i => {
+    const mSum = i.medicines.reduce((s, x) => s + x.amount, 0);
+    const aSum = i.accessories.reduce((s, x) => s + x.amount, 0);
+    lines.push(`${i.date},${i.id},"${i.pet_name || 'Counter'}","${i.owner_name}",${i.consultation_fee},${i.treatment_amount},${mSum},${aSum},${i.discount_amount},${i.total_amount},${i.paid_amount},${i.remaining_amount},${i.status}`);
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Junaid_Pets_Clinic_Statement_${getTodayISO()}.csv`;
+  a.click();
+}
+
+/* DEPARTMENT REPORTS */
+function setReportTab(tab) {
+  currentReportTab = tab;
+  ['treatments', 'medicines', 'accessories'].forEach(t => {
+    document.getElementById('rep-' + t).classList.toggle('active', t === tab);
+  });
+  renderReports();
+}
+
+function renderReports() {}
+
+/* INDEPENDENT INVENTORY */
+function setInventoryTab(cat) {
+  currentInventoryTab = cat;
+  document.getElementById('inv-tab-med').classList.toggle('active', cat === 'medicine');
+  document.getElementById('inv-tab-acc').classList.toggle('active', cat === 'accessory');
+  renderInventory();
+}
+
+function saveInventoryRecord(e) {
+  e.preventDefault();
+  const editId = document.getElementById('inv-edit-id').value;
+  const item = {
+    id: editId || 'INV-ITEM-' + Date.now(),
+    category: document.getElementById('inv-category').value,
+    name: document.getElementById('inv-name').value.trim(),
+    strength: document.getElementById('inv-strength').value.trim(),
+    qty: parseInt(document.getElementById('inv-qty').value) || 0,
+    purchase: parseFloat(document.getElementById('inv-purchase').value) || 0,
+    sale: parseFloat(document.getElementById('inv-sale').value) || 0,
+    mfg: document.getElementById('inv-mfg').value,
+    exp: document.getElementById('inv-exp').value
+  };
+
+  if (editId) {
+    const idx = db.inventory.findIndex(x => x.id === editId);
+    if (idx !== -1) db.inventory[idx] = item;
+    showToast('Inventory item updated!');
+  } else {
+    db.inventory.unshift(item);
+    showToast('Saved to isolated inventory!');
+  }
+  setInventoryTab(item.category);
+  resetInventoryForm();
+  saveDB();
+}
+
+function editInventoryItem(id) {
+  const item = db.inventory.find(x => x.id === id);
+  if (!item) return;
+  document.getElementById('inv-edit-id').value = item.id;
+  document.getElementById('inv-category').value = item.category;
+  document.getElementById('inv-name').value = item.name;
+  document.getElementById('inv-strength').value = item.strength || '';
+  document.getElementById('inv-qty').value = item.qty;
+  document.getElementById('inv-purchase').value = item.purchase;
+  document.getElementById('inv-sale').value = item.sale;
+  document.getElementById('inv-mfg').value = item.mfg || '';
+  document.getElementById('inv-exp').value = item.exp || '';
+  document.getElementById('inv-submit-btn').textContent = 'Update Inventory Record';
+  document.getElementById('inv-cancel-edit').style.display = 'inline-flex';
+  document.getElementById('inventory-form').scrollIntoView({ behavior: 'smooth' });
+}
+
+function deleteInventoryItem(id) {
+  if (!confirm('Delete this inventory record?')) return;
+  db.inventory = db.inventory.filter(x => x.id !== id);
+  saveDB();
+  showToast('Inventory record removed.');
+}
+
+function resetInventoryForm() {
+  document.getElementById('inventory-form').reset();
+  document.getElementById('inv-edit-id').value = '';
+  document.getElementById('inv-submit-btn').textContent = 'Save to Local Inventory';
+  document.getElementById('inv-cancel-edit').style.display = 'none';
+}
+
+function renderInventory() {
+  const q = (document.getElementById('inv-search').value || '').trim().toLowerCase();
+  const list = db.inventory.filter(x => x.category === currentInventoryTab && (!q || x.name.toLowerCase().includes(q)));
+  document.getElementById('inventory-tbody').innerHTML = list.map(x => `
+  <tr>
+  <td><strong>${x.name}</strong></td>
+  <td>${x.strength || '-'}</td>
+  <td>${x.qty}</td>
+  <td>Rs. ${x.purchase}</td>
+  <td>Rs. ${x.sale}</td>
+  <td>${x.exp || '-'}</td>
+  <td>
+  <button class="btn btn-outline btn-sm" onclick="editInventoryItem('${x.id}')">Edit</button>
+  <button class="btn btn-danger btn-sm" onclick="deleteInventoryItem('${x.id}')">Delete</button>
+  </td>
+  </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">No items in this category.</td></tr>';
+}
+
+function renderAnimatedCharts() {}
+
+function refreshAllUI() {
+  const today = getTodayISO();
+  const totalBilled = db.invoices.reduce((s, x) => s + x.total_amount, 0);
+  const totalReceived = db.invoices.reduce((s, x) => s + x.paid_amount, 0);
+  const totalPending = db.invoices.reduce((s, x) => s + x.remaining_amount, 0);
+  const pendingList = db.invoices.filter(x => x.remaining_amount > 0);
+  const todayList = db.invoices.filter(x => x.date === today);
+
+  document.getElementById('nav-patient-count').textContent = db.patients.length;
+  document.getElementById('nav-today-count').textContent = todayList.length;
+  document.getElementById('nav-pending-count').textContent = pendingList.length;
+
+  document.getElementById('dash-billed').textContent = 'Rs. ' + totalBilled.toLocaleString();
+  document.getElementById('dash-inv-count').textContent = db.invoices.length + ' total invoices';
+  document.getElementById('dash-received').textContent = 'Rs. ' + totalReceived.toLocaleString();
+  document.getElementById('dash-pending').textContent = 'Rs. ' + totalPending.toLocaleString();
+  document.getElementById('dash-pending-inv').textContent = pendingList.length + ' unpaid/partial bills';
+  document.getElementById('dash-pets').textContent = db.patients.length;
+
+  document.getElementById('dash-recent-table').innerHTML = db.invoices.slice(0, 5).map(i => `
+  <tr>
+  <td><strong>${i.id}</strong></td>
+  <td>${i.pet_name ? i.pet_name + ' (' + i.owner_name + ')' : i.owner_name}</td>
+  <td>Rs. ${i.total_amount.toLocaleString()}</td>
+  <td><span class="status-pill st-${i.status.toLowerCase()}">${i.status}</span></td>
+  <td><button class="btn btn-outline btn-sm" onclick="openReceipt('${i.id}')">Receipt</button> <button class="btn btn-outline btn-sm" onclick="openVisitDetails('${i.id}')">Details</button></td>
+  </tr>
+  `).join('');
+
+  document.getElementById('dash-pending-table').innerHTML = pendingList.slice(0, 5).map(i => `
+  <tr>
+  <td><strong>${i.id}</strong></td>
+  <td>${i.owner_name}</td>
+  <td style="color:var(--danger); font-weight:700;">Rs. ${i.remaining_amount.toLocaleString()}</td>
+  <td><button class="btn btn-primary btn-sm" onclick="openDueModal('${i.id}')">Collect</button></td>
+  </tr>
+  `).join('') || '<tr><td colspan="4" style="text-align:center; color:var(--muted);">No pending dues.</td></tr>';
+
+  document.getElementById('tod-count').textContent = todayList.length;
+  document.getElementById('tod-billed').textContent = 'Rs. ' + todayList.reduce((s, x) => s + x.total_amount, 0).toLocaleString();
+  document.getElementById('tod-received').textContent = 'Rs. ' + todayList.reduce((s, x) => s + x.paid_amount, 0).toLocaleString();
+  document.getElementById('tod-due').textContent = 'Rs. ' + todayList.reduce((s, x) => s + x.remaining_amount, 0).toLocaleString();
+  document.getElementById('today-tbody').innerHTML = todayList.map(i => `
+  <tr>
+  <td><strong>${i.id}</strong></td>
+  <td>${i.mode}</td>
+  <td>${i.pet_name || '-'}</td>
+  <td>${i.owner_name}</td>
+  <td>Rs. ${i.total_amount.toLocaleString()}</td>
+  <td>Rs. ${i.paid_amount.toLocaleString()}</td>
+  <td>Rs. ${i.remaining_amount.toLocaleString()}</td>
+  <td><span class="status-pill st-${i.status.toLowerCase()}">${i.status}</span></td>
+  <td><button class="btn btn-outline btn-sm" onclick="openReceipt('${i.id}')">Receipt</button> <button class="btn btn-outline btn-sm" onclick="openVisitDetails('${i.id}')">Details</button> <button class="btn btn-danger btn-sm" onclick="deleteInvoice('${i.id}')">Del</button></td>
+  </tr>
+  `).join('') || '<tr><td colspan="9" style="text-align:center;">No bills recorded today yet.</td></tr>';
+
+  refreshDatalists();
+  renderPatientSearch();
+  renderPendingDues();
+  renderTracking();
+  renderReports();
+  renderInventory();
+  renderAnimatedCharts();
+}
+
+/* BACKUP & RESTORE */
+function downloadBackup() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Junaid_Pets_Clinic_Backup_${getTodayISO()}.json`;
+  a.click();
+  showToast('Database backup downloaded!');
+}
+
+function restoreBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed.invoices && parsed.patients) {
+        db = parsed;
+        saveDB();
+        showToast('Backup restored successfully!');
+      } else {
+        alert('Invalid backup file format.');
+      }
+    } catch (err) {
+      alert('Could not read backup JSON file.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetDemoData() {
+  if (!confirm('Reset all local demo data back to default clinic sample records?')) return;
+  db = createSeedData();
+  saveDB();
+  showToast('Demo data restored.');
+}
+
+setInterval(() => {
+  const el = document.getElementById('live-clock');
+  if (el) el.textContent = new Date().toLocaleString([], { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+}, 1000);
+
+loadDB();
+setBillMode('clinical');
+refreshAllUI();
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const go = tab => { switchTab(tab, document.querySelector(`[onclick*="switchTab('${tab}'"]`)); scrollTo({top:0,behavior:'smooth'}); };
+[['dash-billed','tracking'],['dash-received','tracking'],['dash-pending','pending'],['dash-pets','patients']].forEach(([id,tab]) => {
+  const card = $(id).parentElement; card.classList.add('link'); card.onclick = () => go(tab);
+});
+const drill = $('chart-dept-doughnut').parentElement; drill.classList.add('link');
+drill.onclick = e => {
+  const hit = deptChartInstance && deptChartInstance.getElementsAtEventForMode(e,'nearest',{intersect:true},true)[0];
+  if (hit) setReportTab(['treatments','treatments','medicines','accessories'][hit.index]);
+  go('reports');
+};
+const seqOf = list => list.reduce((m,x) => Math.max(m, +String(x.id).split('-').pop() || 0), 0);
+const keepSeq = () => db.last_invoice_seq = Math.max(db.last_invoice_seq || 0, seqOf(db.invoices));
+const _save = saveDB; saveDB = () => { keepSeq(); _save(); };
+const bad = (el,msg) => { el.classList.add('bad'); el.focus(); alert(msg); return false; };
+function validBill() {
+  document.querySelectorAll('.bad').forEach(e => e.classList.remove('bad'));
+  for (const el of document.querySelectorAll('#bill-owner-name,#bill-pet-name,#bill-species,#bill-breed,#bill-treatment-name,.m-name,.a-name'))
+    if (el.offsetParent && el.value && !/[a-zA-Z0-9\u0600-\u06FF]/.test(el.value)) return bad(el,'Name needs at least one letter or number.');
+    const p = $('bill-owner-phone'), n = p.value.replace(/[\s-]/g,'');
+  if (p.value && (!/^\+?\d{10,13}$/.test(n) || /^\+?(\d)\1+$/.test(n))) return bad(p,'Enter a real 10 to 13 digit phone number.');
+  for (const el of document.querySelectorAll('input[type=number]'))
+    if (el.offsetParent && +el.value < 0) return bad(el,'Negative values are not allowed.');
+    recalculateBill();
+  const paid = $('bill-paid-amount');
+  if (+paid.value > +paid.max) return bad(paid,'Paid amount cannot exceed the Grand Total.');
+  return true;
+}
+const _calc = recalculateBill; recalculateBill = () => {
+  _calc(); const p = $('bill-paid-amount');
+  p.max = $('sum-grand').textContent.replace(/[^0-9.]/g,'').replace(/^\./,'') || 0;
+  p.classList.toggle('bad', +p.value > +p.max);
+};
+const _inv = saveInvoice; saveInvoice = e => { e.preventDefault(); if (validBill()) _inv(e); };
+document.addEventListener('focusout', e => {
+  const el = e.target; if (el.type === 'number' && el.value !== '') { el.value = Number(el.value); el.dispatchEvent(new Event('input',{bubbles:true})); }
+});
+deleteInvoice = id => {
+  const inv = db.invoices.find(x => x.id === id);
+  if (!inv || !confirm(`Permanently delete ${id}? An owner or pet with no other bills is also removed.`)) return;
+  keepSeq();
+  db.invoices = db.invoices.filter(x => x !== inv);
+  if (!db.invoices.some(x => x.patient_id === inv.patient_id)) db.patients = db.patients.filter(p => p.id !== inv.patient_id);
+  if (!db.invoices.some(x => x.owner_id === inv.owner_id) && !db.patients.some(p => p.owner_id === inv.owner_id))
+    db.owners = db.owners.filter(o => o.id !== inv.owner_id);
+  saveDB(); closeModal('receipt-modal'); activeReceiptInvoice = null;
+};
+function deleteProfile() {
+  const p = db.patients.find(x => x.id === selectedPatientId);
+  if (!p || !confirm(`Delete ${p.patient_name} and ALL of this pet's bills? This cannot be undone.`)) return;
+  keepSeq();
+  db.invoices = db.invoices.filter(x => x.patient_id !== p.id);
+  db.patients = db.patients.filter(x => x !== p);
+  if (!db.invoices.some(x => x.owner_id === p.owner_id) && !db.patients.some(x => x.owner_id === p.owner_id))
+    db.owners = db.owners.filter(o => o.id !== p.owner_id);
+  saveDB(); location.reload();
+}
+const _stock = renderInventory; renderInventory = () => {
+  _stock();
+  document.querySelectorAll('#inventory-tbody tr').forEach(r => {
+    const c = r.cells[2]; if (c && c.textContent.trim() === '0') c.innerHTML = '<b class="oos">Out of Stock</b>';
+  });
+};
+['inv-qty','inv-purchase','inv-sale'].forEach(i => $(i).min = 0);
+exportTrackingCSV = () => {
+  const q = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g,'""') + '"'; };
+  const sum = a => a.reduce((s,x) => s + x.amount, 0);
+  const rows = [['Date','Invoice','Patient','Owner','Consultation','Treatment','Medicines','Accessories','Confess','Billed','Received','Due','Status'],
+  ...getFilteredTrackingInvoices().map(i => [i.date,i.id,i.pet_name||'Counter',i.owner_name,i.consultation_fee,i.treatment_amount,sum(i.medicines),sum(i.accessories),i.discount_amount,i.total_amount,i.paid_amount,i.remaining_amount,i.status])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'}));
+  a.download = `Statement_${getTodayISO()}.csv`; a.click();
+};
+const _restore = restoreBackup; restoreBackup = e => {
+  if (prompt('WARNING: this ERASES current data, including newer bills. Type REPLACE to continue.') === 'REPLACE') _restore(e);
+  else e.target.value = '';
+};
+function mergeBackup(e) {
+  const file = e.target.files[0]; if (!file) return;
+  file.text().then(t => {
+    const b = JSON.parse(t); if (!b.invoices || !b.patients) throw 0;
+    let added = 0;
+    ['owners','patients','invoices','inventory'].forEach(k => (b[k]||[]).forEach(r => {
+      if (!db[k].some(x => x.id === r.id)) { db[k].push(r); added++; }
+    }));
+    for (const k in b.catalog || {}) db.catalog[k] = [...new Set([...(db.catalog[k]||[]), ...b.catalog[k]])];
+    db.last_invoice_seq = Math.max(db.last_invoice_seq||0, b.last_invoice_seq||0);
+    saveDB(); alert(added + ' missing records added.');
+  }).catch(() => alert('Merge failed: check the backup file.')).finally(() => e.target.value = '');
+}
+recalculateBill(); renderInventory();
+</script>
+<style>
+.link{cursor:pointer;transition:.2s}.link:hover{transform:scale(1.02);box-shadow:0 8px 24px #0f766e44}
+.bad{border:2px solid #dc2626!important;background:#fef2f2!important}.oos{background:#dc2626;color:#fff;padding:3px 9px;border-radius:12px}
+@media print{
+  html,body,.main,#sec-tracking,.printing-receipt #receipt-modal,.printing-receipt #receipt-modal *:not(table,thead,tbody,tr,td,th,span,b,strong){position:static!important;overflow:visible!important;height:auto!important;max-height:none!important;margin:0!important;width:100%!important;max-width:100%!important}
+  .sidebar,.no-print,.main>:not(#sec-tracking),.printing-receipt .main,body:not(.printing-receipt) .modal-backdrop,.printing-receipt #receipt-modal button{display:none!important}
+  .printing-receipt #receipt-modal{display:block!important;background:#fff!important}
+  tr{break-inside:avoid;page-break-inside:avoid}thead{display:table-header-group!important}
+}
+</style>
+<script>
+function openWA(phone, text) {
+  let n = String(phone || '').replace(/\D/g,'').replace(/^00/,'');
+  if (/^03\d{9}$/.test(n)) n = '92' + n.slice(1); else if (/^3\d{9}$/.test(n)) n = '92' + n;
+  if (!/^92\d{10}$/.test(n) && !(/^\+/.test(phone) && /^[1-9]\d{9,12}$/.test(n))) return alert('Phone number is missing or invalid.');
+  window.open(`https://web.whatsapp.com/send?phone=${n}&text=${encodeURIComponent(text)}`, 'whatsapp_web');
+}
+shareWhatsApp = () => { const i = activeReceiptInvoice; if (i) openWA(i.owner_phone,
+  `JUNAID PETS CLINIC - Invoice ${i.id}\nDate: ${i.date}\nOwner: ${i.owner_name}\nConfess: Rs. ${i.discount_amount||0}\nTotal: Rs. ${i.total_amount}\nPaid: Rs. ${i.paid_amount}\nDue: Rs. ${i.remaining_amount}`); };
+function remind(id) { const i = db.invoices.find(x => x.id === id); openWA(i.owner_phone,
+  `Assalam-o-Alaikum ${i.owner_name}, this is a friendly payment reminder from JUNAID PETS CLINIC regarding ${i.pet_name ? 'your pet ' + i.pet_name : 'your purchase'} (Invoice #${i.id}, Date: ${i.date}). Your remaining due balance is Rs. ${i.remaining_amount}. Kindly clear it at your earliest convenience. Thank you!`); }
+function addReminders() {
+  document.querySelectorAll('#sec-pending [onclick^="openDueModal"]').forEach(b => {
+    if (b.parentElement.querySelector('.remind')) return;
+    const id = b.getAttribute('onclick').match(/'([^']+)'/)[1];
+    b.insertAdjacentHTML('afterend', ` <button type="button" class="btn btn-accent btn-sm remind" onclick="remind('${id}')">💬 WhatsApp Reminder</button>`);
+  });
+}
+const _dues = renderPendingDues; renderPendingDues = () => { _dues(); addReminders(); };
+
+$('bill-discount-pct').insertAdjacentHTML('afterend','<small id="confess-help" style="display:block;color:var(--muted)"></small>');
+const help = () => $('confess-help').textContent = 'Applies to ' + (currentBillMode === 'clinical' ? 'Consultation + Treatment only' : {'med-only':'Medicines','acc-only':'Accessories'}[currentBillMode] || 'Medicines + Accessories');
+const _mode = setBillMode; setBillMode = m => { _mode(m); help(); }; help();
+
+document.addEventListener('focusin', e => { if (e.target.type === 'number' && e.target.value === '0') e.target.select(); });
+document.addEventListener('input', e => { const el = e.target; if (el.type === 'number' && /^0+\d/.test(el.value)) { el.value = el.value.replace(/^0+(?=\d)/,''); el.dispatchEvent(new Event('input',{bubbles:true})); } });
+document.addEventListener('focusout', e => { const el = e.target; if (el.type === 'number' && el.value === '') { el.value = el.matches('.m-qty,.a-qty') ? 1 : 0; el.dispatchEvent(new Event('input',{bubbles:true})); recalculateBill(); } });
+
+const dark = () => document.body.classList.contains('dark');
+const rs = v => 'Rs. ' + Number(v).toLocaleString();
+renderAnimatedCharts = () => {
+  if (typeof Chart === 'undefined') return;
+  const ink = dark() ? '#94a3b8' : '#475569', grid = dark() ? '#334155' : '#e2e8f0';
+  const tp = window.trendPeriod || 'Week', inv = db.invoices, sumBy = (arr, k) => arr.reduce((t, i) => t + i[k], 0);
+  const labels = [], billed = [], paid = [], add = (lbl, g) => { labels.push(lbl); billed.push(sumBy(g, 'total_amount')); paid.push(sumBy(g, 'paid_amount')); };
+  if (tp === 'Day') {
+    const hr = t => { const m = String(t || '').match(/(\d{1,2}):\d{2}\s*([AaPp])?/); if (!m) return 0; let h = +m[1]; if (m[2]) h = h % 12 + (/p/i.test(m[2]) ? 12 : 0); return h; };
+    const todays = inv.filter(i => i.date === getTodayISO());
+    for (let h = 0; h < 24; h++) add((h % 12 || 12) + (h < 12 ? ' AM' : ' PM'), todays.filter(i => hr(i.time) === h));
+  } else if (tp === 'Year') {
+    const y = getTodayISO().slice(0, 4);
+    ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((m, k) => add(m, inv.filter(i => i.date.slice(0, 7) === y + '-' + String(k + 1).padStart(2, '0'))));
+  } else {
+    const n = tp === 'Month' ? 30 : 7;
+    Array.from({length: n}, (_, k) => getOffsetISO(n - 1 - k)).forEach(d => add(new Date(d + 'T00:00').toLocaleDateString('en-GB', tp === 'Month' ? {day:'numeric',month:'short'} : {weekday:'short',day:'numeric',month:'short'}), inv.filter(i => i.date === d)));
+  }
+  const card1 = $('chart-revenue-trend').closest('.card'), ttl = card1.querySelector('.card-title > span:first-child'), pname = {Day:'Day',Week:'7-Day',Month:'Month',Year:'Year'}[tp];
+  ttl.textContent = '📈 ' + {Day:"Today's",Week:'7-Day',Month:'Monthly',Year:'Yearly'}[tp] + ' Revenue & Cashflow Trend';
+  let cyc = $('cycle-trend');
+  if (!cyc) {
+    card1.querySelector('.card-title > span:last-child').outerHTML = '<button type="button" id="cycle-trend" class="pill-btn">Week ⟳</button>';
+    cyc = $('cycle-trend');
+    cyc.onclick = () => { window.trendPeriod = {Week:'Month',Month:'Year',Year:'Day',Day:'Week'}[window.trendPeriod || 'Week']; renderAnimatedCharts(); cyc.focus(); };
+  }
+  cyc.textContent = tp + ' ⟳';
+  const c1 = $('chart-revenue-trend');
+  let pills = $('pills');
+  if (!pills) { c1.parentElement.insertAdjacentHTML('beforebegin','<div id="pills"></div>'); pills = $('pills'); }
+  pills.innerHTML = `<span>${pname} Peak: ${rs(Math.max(...billed))}</span><span>${pname} Total: ${rs(billed.reduce((a,b)=>a+b,0))}</span>`;
+  const line = (label,data,col,from) => ({label, data, borderColor: col, borderWidth: 3, tension: .4, cubicInterpolationMode: 'monotone', fill: true,
+    backgroundColor: ({chart}) => { const a = chart.chartArea; if (!a) return 'transparent'; const g = chart.ctx.createLinearGradient(0,a.top,0,a.bottom); g.addColorStop(0,from); g.addColorStop(1,'transparent'); return g; },
+    pointBackgroundColor: col, pointRadius: 3, pointHoverRadius: 6, pointHoverBorderWidth: 8, pointHoverBorderColor: col + '55'});
+  const cross = {id:'cross', afterDraw: c => { const a = c.tooltip?.getActiveElements()[0]; if (!a) return; const x = a.element.x, g = c.ctx; g.save(); g.strokeStyle = ink; g.setLineDash([4,4]); g.beginPath(); g.moveTo(x,c.chartArea.top); g.lineTo(x,c.chartArea.bottom); g.stroke(); g.restore(); }};
+  if (revenueChartInstance) revenueChartInstance.destroy();
+  revenueChartInstance = new Chart(c1, {type:'line', plugins:[cross],
+    data:{labels: labels, datasets:[line('Total Billed',billed,'#a855f7','#d946ef99'), line('Cash Received',paid,'#10b981','#06b6d488')]},
+    options:{responsive:true, maintainAspectRatio:false, interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{color:ink}}, tooltip:{backgroundColor:'#020617', padding:12, callbacks:{label: c => ` ${c.dataset.label}: ${rs(c.raw)}`}}},
+      scales:{x:{ticks:{color:ink},grid:{color:grid}}, y:{beginAtZero:true,ticks:{color:ink},grid:{color:grid}}}}});
+  const sum = f => db.invoices.filter(i => i.date >= getOffsetISO({Day:0,Week:6,Month:29}[window.deptPeriod||'Day']) && i.date <= getTodayISO()).reduce((s,i) => s + f(i), 0), items = a => a.reduce((s,x) => s + x.amount, 0);
+  const vals = [sum(i=>i.consultation_fee), sum(i=>i.treatment_amount), sum(i=>items(i.medicines)), sum(i=>items(i.accessories))];
+  const total = vals.reduce((a,b)=>a+b,0);
+  const center = {id:'center', afterDraw: c => { const arc = c.getDatasetMeta(0).data[0]; if (!arc) return; const a = c.getActiveElements()[0], v = a ? vals[a.index] : total, g = c.ctx;
+    g.save(); g.textAlign = 'center'; g.fillStyle = ink; g.font = '12px sans-serif'; g.fillText(a ? c.data.labels[a.index] : 'Total Revenue', arc.x, arc.y-14);
+    g.fillStyle = dark() ? '#f8fafc' : '#0f172a'; g.font = 'bold 15px sans-serif'; g.fillText(rs(v), arc.x, arc.y+5);
+    if (a) { g.font = '12px sans-serif'; g.fillText((total ? v/total*100 : 0).toFixed(1)+'%', arc.x, arc.y+23); } g.restore(); }};
+  if (deptChartInstance) deptChartInstance.destroy();
+  deptChartInstance = new Chart($('chart-dept-doughnut'), {type:'doughnut', plugins:[center],
+    data:{labels:['Consultation','Treatments','Medicines','Accessories'], datasets:[{data:vals, backgroundColor:['#14b8a6','#3b82f6','#f97316','#8b5cf6'], borderWidth:0, spacing:4, borderRadius:5, hoverOffset:14}]},
+    options:{responsive:true, maintainAspectRatio:false, cutout:'72%', layout:{padding:10}, animation:{animateRotate:true,duration:900}, plugins:{tooltip:{enabled:false}, legend:{position:'bottom',labels:{color:ink}}}}});
+};
+
+document.querySelector('aside').insertAdjacentHTML('beforeend','<label id="theme">☀️ Light <input type="checkbox"><i></i> 🌙 Dark</label>');
+const box = document.querySelector('#theme input');
+const theme = on => { document.body.classList.toggle('dark',on); box.checked = on; try { localStorage.setItem('theme', on?'dark':'light'); } catch(e){} renderAnimatedCharts(); };
+box.onchange = () => theme(box.checked);
+let saved; try { saved = localStorage.getItem('theme'); } catch(e){}
+theme(saved === 'dark'); addReminders();
+</script>
+<style>
+.sidebar{background:#0f172a!important;color:#e2e8f0}
+#theme{display:flex;gap:8px;margin-top:auto;padding:14px;color:#e2e8f0;cursor:pointer}
+body.dark{--bg:#0b1120;--surface:#1e293b;--surface-muted:#273449;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--primary-soft:#134e4a;--accent-soft:#431407;background:#0b1120;color:#f8fafc}
+body.dark :is(.card,.clinic-banner,.modal,.modal-content,.modal-box,table,th,td,input,select,textarea,.btn-outline){background:#1e293b!important;color:#f8fafc!important;border-color:#334155!important}
+body.dark :is(h1,h2,h3,h4,label,.card-title){color:#f8fafc}
+body.dark #receipt-printable,body.dark #receipt-printable *{background:#fff!important;color:#0f172a!important}
+#pills{display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px}#pills span{background:var(--surface-muted);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.welcome{display:inline-block;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#0d9488,#a855f7,#f97316,#0d9488);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:fade 1s,shimmer 6s linear infinite}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}@keyframes shimmer{to{background-position:300%}}
+@media print{body.dark,body.dark :is(.card,table,th,td,h1,h2,h3,.card-title,#sec-tracking *){background:#fff!important;color:#000!important}}
+</style>
+<script>
+const since = p => getOffsetISO({Day:0,Week:6,Month:29}[p]);
+window.deptPeriod = 'Day';
+const chip = $('chart-dept-doughnut').closest('.card').querySelector('.card-title span:last-child');
+chip.outerHTML = '<button type="button" id="cycle" class="pill-btn">Day ⟳</button>';
+$('cycle').onclick = () => { deptPeriod = {Day:'Week',Week:'Month',Month:'Day'}[deptPeriod]; $('cycle').textContent = deptPeriod + ' ⟳'; renderAnimatedCharts(); };
+renderAnimatedCharts();
+
+let rf = 'all';
+$('report-summary-box').insertAdjacentHTML('beforebegin', `<div class="print-head"></div><div class="pill-bar no-print" id="rbar">
+${[['all','All'],['Day','Daily (Today)'],['Week','Weekly (Last 7 Days)'],['Month','Monthly (Last 30 Days)']].map(([k,v]) => `<button type="button" class="pill-btn" data-r="${k}">${v}</button>`).join('')}
+<label>Select Month <input type="month" id="r-month"></label><label>From <input type="date" id="r-from"></label><label>To <input type="date" id="r-to"></label>
+<button type="button" class="btn btn-outline" id="r-csv">Download CSV / Excel</button><button type="button" class="btn btn-primary" id="r-pdf">Print / Save PDF Report</button></div>`);
+const range = () => {
+  const m = $('r-month').value, f = $('r-from').value, t = $('r-to').value;
+  if (m) return [m+'-01', m+'-31', 'Month ' + m];
+  if (f || t) return [f || '0000', t || '9999', `${f || 'Start'} to ${t || 'Today'}`];
+  return rf === 'all' ? ['0000','9999','All records'] : [since(rf), getTodayISO(), `${since(rf)} to ${getTodayISO()}`];
+};
+const pick = k => { rf = k; ['r-month','r-from','r-to'].forEach(i => $(i).value = ''); renderReports(); };
+document.querySelectorAll('#rbar [data-r]').forEach(x => x.onclick = () => pick(x.dataset.r));
+$('r-month').onchange = () => { $('r-from').value = $('r-to').value = ''; renderReports(); };
+$('r-from').onchange = $('r-to').onchange = () => { $('r-month').value = ''; renderReports(); };
+drill.addEventListener('click', () => pick(deptPeriod));
+
+saveReceiptAsImage = () => {
+  const el = $('receipt-printable'), id = activeReceiptInvoice ? activeReceiptInvoice.id : 'Receipt';
+  $('toast').style.display = 'none';
+  if (typeof html2canvas !== 'undefined') {
+    html2canvas(el, {scale:2, backgroundColor:'#fff', ignoreElements: e => e.id === 'toast', onclone: d => {
+      d.body.classList.remove('dark'); const r = d.getElementById('receipt-printable');
+      Object.assign(r.style, {margin:'0', boxShadow:'none', maxHeight:'none', overflow:'visible'});
+    }}).then(c => {
+      const a = document.createElement('a'); a.download = `Junaid_Pets_Clinic_${id}.png`; a.href = c.toDataURL('image/png'); a.click();
+      showToast('Receipt saved as PNG image!');
+    }).catch(() => fallbackCanvasReceipt(id));
+  } else {
+    fallbackCanvasReceipt(id);
+  }
+};
+
+const copy = (t,msg) => navigator.clipboard.writeText(t).then(() => showToast(msg), () => alert('Copy failed. Copy it manually:\n\n' + t));
+openWA = (phone, text) => {
+  let n = String(phone || '').replace(/\D/g,'').replace(/^00/,'');
+  if (/^0?3\d{9}$/.test(n)) n = '92' + n.replace(/^0/,'');
+  if (!/^92\d{10}$/.test(n) && !(/^\+/.test(phone) && /^[1-9]\d{9,12}$/.test(n))) return alert('Phone number is missing or invalid.');
+  const query = `phone=${n}&text=${encodeURIComponent(text)}`;
+  $('wa')?.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div id="wa" class="no-print"><div><h3>Send on WhatsApp: +${n}</h3>
+  <a class="btn btn-primary" href="whatsapp://send?${query}">🖥️ Open in WhatsApp Desktop App</a>
+  <button type="button" class="btn btn-accent" id="wa-copy">📋 Copy Message for open Web tab</button>
+  <button type="button" class="btn btn-outline" id="wa-num">Copy Number (to find the chat)</button>
+  <small>Check that the chat for +${n} is open before pressing Ctrl+V.</small>
+  <a href="https://web.whatsapp.com/send?${query}" target="_blank" rel="noopener">Open WhatsApp Web in New Tab</a>
+  <button type="button" class="btn btn-outline" onclick="$('wa').remove()">Close</button></div></div>`);
+  $('wa').querySelector('a.btn-primary').focus();
+  $('wa-copy').onclick = () => copy(text, 'Message copied! Switch to your open WhatsApp Web tab & press Ctrl+V (No reload)');
+  $('wa-num').onclick = () => copy(n, 'Number copied. Paste it in WhatsApp search.');
+  copy(text, 'Message copied to clipboard.');
+};
+</script>
+<style>
+body.dark input,body.dark select,body.dark textarea,body.dark .btn-outline,body.dark .pill-btn,body.dark th,body.dark tr:hover td,body.dark .modal-box,body.dark .statement-header{background:#1c2940!important;color:#f8fafc!important}body.dark .clinic-identity h1,body.dark .clinic-meta,body.dark .section-bar h2,body.dark .card-title,body.dark .kpi-val,body.dark label,body.dark .btn-outline{color:#f8fafc!important}
+#wa{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9998}#wa>div{background:var(--surface);color:var(--text);padding:22px;border-radius:16px;width:330px;display:grid;gap:10px;text-align:center}#wa a{color:#38bdf8;text-decoration:none}#wa a.btn{color:#fff}
+.toast{z-index:9999!important}#rbar{flex-wrap:wrap;align-items:center}.print-head{display:none}
+#theme{align-items:center;font-size:12.5px;padding:12px}#theme input{position:absolute;opacity:0}
+#theme i{width:40px;height:22px;border-radius:20px;background:#475569;position:relative;transition:.3s}#theme i:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.3s}
+#theme input:checked+i{background:#2563eb}#theme input:checked+i:after{transform:translateX(18px)}
+body.dark{--surface:#162032;--surface-muted:#1c2940;--border:#26354d;--muted:#cbd5e1;--primary:#38bdf8;--primary-dark:#38bdf8;--primary-soft:#0c2d4d}
+body.dark :is(.card,.kpi,.clinic-banner,.modal,.modal-content,.modal-box,table,td,input,select,textarea,.btn-outline,.pill-btn){background:#162032!important;color:#f8fafc!important;border-color:#26354d!important}
+body.dark :is(.kpi-val,h1,h2,h3,h4,strong){color:#f8fafc!important}body.dark :is(th,label,.kpi-label,.kpi-sub){background-color:transparent;color:#cbd5e1!important}
+body.dark :is(.btn-primary,.pill-btn.active,.nav-btn.active){background:#2563eb!important;color:#fff!important}
+body.dark input{color-scheme:dark}
+@media print{body.printing-report .main>#sec-reports{display:block!important}body.printing-report #sec-tracking{display:none!important}body.printing-report .print-head{display:block;text-align:center}
+body.printing-report :is(.pill-bar,#sec-reports tr>:last-child){display:none!important}}
+</style>
+<style>
+body.dark .main [style*="background:#F"],body.dark .main [style*="background: #F"],body.dark [style*="background:#fff"]:not(#receipt-printable *){background:#162032!important;border-color:#26354d!important;color:#f8fafc!important}
+body.dark .main [style*="background:#F"] strong{color:#f8fafc!important}
+body.dark .main [style*="background:#F"] :is(span,label){color:#cbd5e1!important}
+.sidebar .sidebar-logo{position:relative;overflow:hidden;background:linear-gradient(135deg,#2563eb55,#38bdf822);border-color:#38bdf866;animation:glow 4s ease-in-out infinite}
+.sidebar-logo::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,#ffffff2e,transparent);animation:sweep 6s ease-in-out infinite;pointer-events:none}
+.sidebar .logo-icon{background:linear-gradient(135deg,#38bdf8,#2563eb)}.sidebar .sidebar-logo span{color:#7dd3fc}
+.clinic-banner .clinic-tagline{background:#2563eb!important;color:#fff!important;border-color:#38bdf8}
+.clinic-banner .clinic-meta{font-size:14.5px;font-weight:500;min-height:3em;display:block}
+.cursor{color:#2563eb;font-weight:700;animation:blink 1s steps(1) infinite}body.dark .cursor{color:#38bdf8}
+@keyframes sweep{0%,55%{left:-60%}85%,100%{left:130%}}@keyframes glow{50%{box-shadow:0 0 16px #38bdf855}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sidebar-logo,.sidebar-logo::after{animation:none!important}}
+</style>
+<script>
+(() => {
+  const box = document.querySelector('.clinic-meta');
+  if (!box) return;
+  const now = new Date();
+  const today = now.toLocaleDateString('en-US', { weekday: 'long' });
+  const key = `${now.getDate()}-${now.getMonth() + 1}`;
+  const specialDays = {
+    '1-1':   '🎉 Happy New Year!',
+    '5-2':   'Kashmir Solidarity Day',
+    '23-3':  '🇵🇰 Happy Pakistan Day!',
+    '1-5':   'Labour Day',
+    '28-5':  '🇵🇰 Youm-e-Takbeer Mubarak!',
+    '14-8':  '🇵🇰 Happy Independence Day!',
+    '6-9':   '🇵🇰 Happy Defence Day!',
+    '9-11':  '🇵🇰 Happy Allama Iqbal Day!',
+    '25-12': '🇵🇰 Happy Quaid-e-Azam Day!'
+  };
+  const greeting = specialDays[key] || `💙 Happy ${today}`;
+  const lines = [
+    greeting,
+    '📍 Adjacent to Leopard Courier Near Gol Chakkar Hall Road, Sahiwal',
+    '📞 0306-4629198'
+  ].map(t => Array.from(t));
+  box.innerHTML = '<span></span><span class="cursor">|</span>';
+  let line = 0, n = 0, step = 1;
+  (function type() {
+    n += step;
+    box.firstChild.textContent = lines[line].slice(0, n).join('');
+    let wait = step > 0 ? 55 : 28;
+    if (n === lines[line].length) { step = -1; wait = 6000; }
+    else if (n === 0) { step = 1; line = (line + 1) % lines.length; wait = 400; }
+    setTimeout(type, wait);
+  })();
+})();
+</script>
+<style>body.dark .kpi .kpi-icon{background:#26354d!important;color:#f8fafc!important}body.dark .btn.btn-danger{background:#7f1d1d!important;color:#fee2e2!important;border-color:#b91c1c!important}</style>
+<style>
+body:not(.dark):not(#_){background:radial-gradient(900px 500px at 10% 0,#38bdf82b,transparent),radial-gradient(800px 500px at 100% 100%,#10b9811f,transparent),#F1F5FB fixed}
+body:not(.dark) :is(.card,.kpi,.clinic-banner,.statement-header){background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border:1px solid #d6e0ee}
+body.dark:not(#_){background:radial-gradient(900px 600px at 15% 5%,rgba(14,165,233,.16),transparent 70%),radial-gradient(800px 600px at 90% 90%,rgba(16,185,129,.14),transparent 70%),linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px) 0 0/44px 44px,#060D16!important;background-attachment:fixed!important}
+body.dark:not(#_) .main{background:transparent}
+body.dark:not(#_) :is(.card,.kpi,.clinic-banner,.modal-box,.statement-header,.main [style*="background:#F"]){background:rgba(17,27,43,.68)!important;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(148,163,184,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px #0005!important}
+body.dark:not(#_) :is(h1,h2,h3,h4,.card-title,.card-title span,.kpi-val,strong,td){color:#F8FAFC!important}
+body.dark:not(#_) :is(label,th,.kpi-label,.kpi-sub,small){color:#CBD5E1!important}
+body.dark:not(#_) ::placeholder{color:#94A3B8!important;opacity:1}
+body.dark:not(#_) :is(.btn-outline,.pill-btn){background:#17243a!important;color:#F8FAFC!important;border:1px solid #3b4d6b!important}
+body:not(#_) :is(.btn-primary,.btn-indigo,.pill-btn.active,.nav-btn.active,.clinic-tagline){background:#2563EB!important;color:#fff!important}
+body:not(#_) :is(.btn-emerald,.btn-success,[onclick*="WhatsApp"],.remind,#wa-copy){background:#047857!important;color:#fff!important;border-color:#10B981!important}
+body:not(#_) .btn-accent:not(.remind,#wa-copy){background:#C2410C!important;color:#fff!important}
+body:not(#_) .btn-danger{background:#B91C1C!important;color:#fff!important}
+body:not(#_) :is(.st-paid,.st-Paid,.sidebar .badge:not(.badge-danger)){background:#047857!important;color:#fff!important}
+body:not(#_) #dash-received{color:#059669!important}body.dark:not(#_) #dash-received{color:#34D399!important}
+body:not(#_) .clinic-banner .clinic-meta{font-size:14.5px;font-weight:600}
+body:not(#_) #receipt-printable{background:#fff!important}body:not(#_) #receipt-printable *{color:#0F172A!important;background:transparent!important}
+@media print{html body:not(#_):not(#__){background:#fff!important}body:not(#_):not(#__) :is(.card,.kpi,.statement-header,.main [style]){background:#fff!important;backdrop-filter:none!important;box-shadow:none!important}body:not(#_):not(#__) .main :is(h1,h2,h3,h4,.card-title,.card-title span,strong,td,th,label,small,p,span,div){color:#000!important}}
+</style>
+<style>@media screen{body.dark:not(#_) .statement-header :is(div,span,p){color:#CBD5E1!important}}</style>
+<style>
+body:not(#_) .sidebar{background:radial-gradient(260px 220px at 0 25%,#38bdf826,transparent),radial-gradient(260px 240px at 100% 75%,#10b98121,transparent),#0B1322!important}
+.sidebar .nav-card{flex-shrink:0;margin-bottom:12px;background:rgba(30,41,59,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:10px;box-shadow:0 8px 20px rgba(2,6,23,.22)}
+.sidebar .nav-card .nav-group{padding:2px 8px 6px;text-transform:uppercase}
+.sidebar .nav-card .nav-btn:last-child{margin-bottom:0}
+@media screen{
+  body.dark:not(#_){background:radial-gradient(900px 600px at 15% 5%,rgba(56,189,248,.16),transparent 70%),radial-gradient(800px 600px at 90% 90%,rgba(16,185,129,.14),transparent 70%),linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(160deg,#111C2E,#0E1726)!important;background-attachment:fixed!important}
+  body.dark:not(#_) :is(.card,.kpi,.clinic-banner,.modal-box,.statement-header,.main [style*="background:#F"]){background:rgba(30,41,59,.58)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);border:1px solid rgba(148,163,184,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 28px rgba(2,6,23,.28)!important}
+  body.dark:not(#_) :is(table,td){background:transparent!important}
+  body.dark:not(#_) :is(th,input,select,textarea){background-color:#1E293B!important}
+}
+</style>
+<style>
+@media screen{
+  body:not(.dark):not(#_){background:radial-gradient(900px 600px at 15% 5%,rgba(56,189,248,.30),transparent 70%),radial-gradient(800px 600px at 90% 90%,rgba(16,185,129,.24),transparent 70%),radial-gradient(700px 500px at 75% 15%,rgba(99,102,241,.18),transparent 70%),linear-gradient(rgba(71,85,105,.07) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(71,85,105,.07) 1px,transparent 1px) 0 0/44px 44px,#E9EFF8!important;background-attachment:fixed!important}
+  body:not(.dark):not(#_) .main{background:transparent}
+  body:not(.dark):not(#_) :is(.card,.kpi,.clinic-banner,.modal-box,.statement-header,.main [style*="background:#F"]){background:rgba(255,255,255,.52)!important;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 #fff,0 10px 28px rgba(30,64,110,.14)!important}
+  body:not(.dark):not(#_) .main :is(table,td){background:transparent!important}
+}
+</style>
+<style>
+@media screen{
+  body.dark:not(#_):not(.x){background:radial-gradient(900px 600px at 15% 5%,rgba(56,189,248,.16),transparent 70%),radial-gradient(800px 600px at 90% 90%,rgba(16,185,129,.14),transparent 70%),linear-gradient(160deg,#111C2E,#0E1726)!important;background-attachment:fixed!important}
+  body:not(.dark):not(#_):not(.x){background:radial-gradient(900px 600px at 15% 5%,rgba(56,189,248,.30),transparent 70%),radial-gradient(800px 600px at 90% 90%,rgba(16,185,129,.24),transparent 70%),radial-gradient(700px 500px at 75% 15%,rgba(99,102,241,.18),transparent 70%),#E9EFF8!important;background-attachment:fixed!important}
+}
+body:not(#_) .status-pill.status-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;color:#fff!important;border:0;white-space:nowrap}
+body:not(#_) .status-pill.st-paid.st-paid{background:linear-gradient(135deg,#047857,#059669) #047857!important}
+body:not(#_) .status-pill.st-partial.st-partial{background:linear-gradient(135deg,#B45309,#C2650A) #B45309!important}
+body:not(#_) .status-pill.st-unpaid.st-unpaid{background:linear-gradient(135deg,#BE123C,#E11D48) #BE123C!important}
+body:not(#_) .btn.btn-danger.btn-danger{background:linear-gradient(135deg,#E11D48,#BE123C) #E11D48!important;color:#fff!important;border:0!important;border-radius:999px;box-shadow:0 3px 10px #e11d4855}
+body:not(#_) .btn.btn-danger.btn-danger:hover{filter:brightness(1.12);transform:translateY(-1px)}
+</style>
+<script>
+let currentPaymentMethod = 'Cash', trkPay = 'All', repPay = 'All';
+const pm = i => i.payment_method === 'Online' ? 'Online' : 'Cash';
+function getInvoicePaySplit(inv) {
+  if (typeof inv.cash_paid === 'number' || typeof inv.online_paid === 'number') return { cash: Number(inv.cash_paid || 0), online: Number(inv.online_paid || 0) };
+  return inv.payment_method === 'Online' ? { cash: 0, online: Number(inv.paid_amount || 0) } : { cash: Number(inv.paid_amount || 0), online: 0 };
+}
+const pmOK = (i, f) => { if (f === 'All') return true; const sp = getInvoicePaySplit(i);
+  const mine = pm(i) === f && (i.remaining_amount > 0 || !i.paid_amount); return sp[f.toLowerCase()] > 0 || mine; };
+const paidFor = (i, f) => f === 'All' ? i.paid_amount : getInvoicePaySplit(i)[f.toLowerCase()];
+function payLabel(inv) { const sp = getInvoicePaySplit(inv), R = n => 'Rs. ' + Math.round(n).toLocaleString();
+  if (sp.cash > 0 && sp.online > 0) return `CASH (${R(sp.cash)}) + ONLINE (${R(sp.online)})`;
+  return sp.online > 0 ? 'ONLINE' : sp.cash > 0 ? 'CASH' : pm(inv).toUpperCase(); }
+const badge = m => `<span class="status-pill pm-${m.toLowerCase()}">${m === 'Online' ? '💳' : '💵'} ${m}</span>`;
+function applyDueMethod(inv, amt) {
+  const m = $('due-method').value, sp = getInvoicePaySplit({...inv, paid_amount: inv.paid_amount - amt});
+  inv.cash_paid = sp.cash + (m === 'Cash' ? amt : 0); inv.online_paid = sp.online + (m === 'Online' ? amt : 0);
+  (inv.pay_log = inv.pay_log || []).push({amount: amt, method: m, date: getTodayISO()});
+}
+const payBtn = $('btn-payment-method');
+const setPay = m => { currentPaymentMethod = m; payBtn.textContent = m === 'Online' ? '💳 Online' : '💵 Cash'; payBtn.dataset.m = m; };
+payBtn.onclick = () => setPay(currentPaymentMethod === 'Cash' ? 'Online' : 'Cash');
+$('billing-form').addEventListener('reset', () => setPay('Cash')); setPay('Cash');
+const _fresh = startFreshBill; startFreshBill = () => { _fresh(); setPay('Cash'); };
+const _od = openDueModal; openDueModal = id => { const inv = db.invoices.find(x => x.id === id); $('due-method').value = inv ? pm(inv) : 'Cash'; _od(id); };
+
+function addMethod(tbody) {
+  const table = tbody.closest('table');
+  if (!table.dataset.m) { const tr = table.tHead.rows[0]; tr.lastElementChild.insertAdjacentHTML('beforebegin','<th>Method</th>'); table.dataset.m = 1; }
+  [...tbody.rows].forEach(r => {
+    if (r.cells.length < 4 || r.querySelector('.mcell')) return;
+    const inv = db.invoices.find(x => r.textContent.includes(x.id)); if (!inv) return;
+    r.lastElementChild.insertAdjacentHTML('beforebegin', `<td class="mcell">${badge(pm(inv))}</td>`);
+  });
+}
+['tracking-tbody','today-tbody','pending-tbody','dash-recent-table','hist-visits-tbody'].forEach(id => {
+  const t = $(id), run = () => { mo.disconnect(); addMethod(t); mo.observe(t, {childList:true}); };
+  const mo = new MutationObserver(run); mo.observe(t, {childList:true}); run();
+});
+
+const pills = (id) => `<div class="pill-bar no-print" id="${id}">${['All','Cash','Online'].map(k => `<button type="button" class="pill-btn${k==='All'?' active':''}" data-p="${k}">${k==='Cash'?'💵 Cash':k==='Online'?'💳 Online':'All'}</button>`).join('')}</div>`;
+const wirePills = (id, set) => document.querySelectorAll(`#${id} [data-p]`).forEach(b => b.onclick = () => { set(b.dataset.p); document.querySelectorAll(`#${id} [data-p]`).forEach(x => x.classList.toggle('active', x === b)); });
+$('trk-all').parentElement.insertAdjacentHTML('beforebegin', pills('pay-trk')); wirePills('pay-trk', v => { trkPay = v; renderTracking(); });
+$('rbar').insertAdjacentHTML('afterbegin', pills('pay-rep').replace(/<\/?div[^>]*>/g,'') ); wirePills('rbar', v => { repPay = v; renderReports(); });
+const _gf = getFilteredTrackingInvoices; getFilteredTrackingInvoices = () => _gf().filter(i => pmOK(i, trkPay)).map(i => {
+  if (trkPay === 'All') return i;
+  const rec = paidFor(i, trkPay), due = pm(i) === trkPay ? i.remaining_amount : 0;
+  return {...i, paid_amount: rec, remaining_amount: due, total_amount: rec + due};
+});
+exportTrackingCSV = () => {
+  const q = v => '"' + String(v ?? '').replace(/^([=+\-@])/,"'$1").replace(/"/g,'""') + '"', s = a => a.reduce((t,x) => t + x.amount, 0);
+  const rows = [['Date','Invoice','Patient','Owner','Consultation','Treatment','Medicines','Accessories','Confess','Billed','Received','Due','Method','Status'],
+  ...getFilteredTrackingInvoices().map(i => [i.date,i.id,i.pet_name||'Counter',i.owner_name,i.consultation_fee,i.treatment_amount,s(i.medicines),s(i.accessories),i.discount_amount,i.total_amount,i.paid_amount,i.remaining_amount,pm(i),i.status])];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'}));
+  a.download = `Statement_${getTodayISO()}.csv`; a.click();
+};
+
+const NAMES = {treatments:'Treatment Reports', medicines:'Medicine Sales Reports', accessories:'Accessories Sales Reports'};
+let repTotals = '';
+renderReports = () => {
+  const [a, b] = range(), R = n => 'Rs. ' + Math.round(n).toLocaleString(), tab = currentReportTab, rows = [];
+  db.invoices.filter(i => i.date >= a && i.date <= b && pmOK(i, repPay)).forEach(i => {
+    const sum = l => l.reduce((t,x) => t + x.amount, 0), ia = sum(i.medicines) + sum(i.accessories), sp = getInvoicePaySplit(i);
+    const lo = repPay === 'Online' ? sp.cash : 0, hi = lo + paidFor(i, repPay), pF = i.paid_amount, all = repPay === 'All', mine = all || pm(i) === repPay;
+    const push = (name, qty, gross, conf, rec, recFull) => { const due = mine ? Math.max(0, gross - conf - recFull) : 0;
+      rows.push({i, name, qty, gross, conf, net: all ? gross - conf : rec + due, rec, due}); };
+    if (i.mode === 'clinical') {
+      const C = i.consultation_fee, T = i.treatment_amount, ct = C + T;
+      const confC = ct > 0 ? Math.round(i.discount_amount * C / ct) : 0, confT = Math.min(T, i.discount_amount - confC);
+      const netC = C - confC, netT = T - confT, clinNet = netC + netT;
+      const alloc = p => { const ir = Math.min(p, ia), cr = Math.min(p - ir, clinNet), rc = clinNet > 0 ? Math.round(cr * netC / clinNet) : 0; return {ir, rt: cr - rc}; };
+      const H = alloc(hi), L = alloc(lo), F = alloc(pF);
+      if (tab === 'treatments' && (i.treatment_name || T > 0)) push(i.treatment_name || '-', null, T, confT, H.rt - L.rt, F.rt);
+      const sh = (p, x) => ia > 0 ? Math.round(p * x.amount / ia) : 0;
+      (tab === 'medicines' ? i.medicines : tab === 'accessories' ? i.accessories : []).forEach(x => push(x.name, x.qty, x.amount, 0, sh(H.ir, x) - sh(L.ir, x), sh(F.ir, x)));
+    } else {
+      (tab === 'medicines' ? i.medicines : tab === 'accessories' ? i.accessories : []).forEach(x => {
+        const conf = ia > 0 ? Math.round(i.discount_amount * x.amount / ia) : 0, net = x.amount - conf, k = p => i.total_amount > 0 ? Math.round(net * p / i.total_amount) : 0;
+        push(x.name, x.qty, x.amount, conf, k(hi) - k(lo), k(pF));
+      });
+    }
+  });
+  const T = k => rows.reduce((t,r) => t + r[k], 0), hasQty = tab !== 'treatments';
+  repTotals = `Total ${tab === 'treatments' ? 'Cases' : 'Items'}: ${rows.length} | Gross: ${R(T('gross'))} | Confess: - ${R(T('conf'))} | Net Billed: ${R(T('net'))} | Received: ${R(T('rec'))} | Due: ${R(T('due'))}`;
+  $('report-summary-box').textContent = repTotals;
+  $('report-thead').innerHTML = `<tr><th>Date</th><th>Invoice #</th><th>Patient</th><th>Owner</th><th>${{treatments:'Treatment',medicines:'Medicine',accessories:'Accessory'}[tab]}</th>${hasQty?'<th>Qty</th>':''}<th>Gross</th><th>Confess</th><th>Net Billed</th><th>Received</th><th>Due</th><th>Method</th><th>Actions</th></tr>`;
+  $('report-tbody').innerHTML = rows.map(r => `<tr><td>${r.i.date}</td><td><strong>${r.i.id}</strong></td><td>${r.i.pet_name || '-'}</td><td>${r.i.owner_name}</td><td>${r.name}</td>${hasQty?`<td>${r.qty}</td>`:''}<td>${R(r.gross)}</td><td>${r.conf ? '- ' + R(r.conf) : 'Rs. 0'}</td><td><strong>${R(r.net)}</strong></td><td>${R(r.rec)}</td><td>${R(r.due)}</td><td>${badge(pm(r.i))}</td><td><button class="btn btn-outline btn-sm" onclick="openReceipt('${r.i.id}')">Receipt</button> <button class="btn btn-outline btn-sm" onclick="openVisitDetails('${r.i.id}')">Details</button></td></tr>`).join('') || '<tr><td colspan="13" style="text-align:center">No records</td></tr>';
+  document.querySelectorAll('#rbar [data-r]').forEach(x => x.classList.toggle('active', !$('r-month').value && !$('r-from').value && !$('r-to').value && x.dataset.r === rf));
+};
+$('r-csv').onclick = () => {
+  renderReports();
+  const q = v => '"' + String(v).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""') + '"';
+  const rows = [...$('report-tbody').closest('table').rows].map(r => [...r.cells].slice(0,-1).map(c => q(c.textContent.trim())).join(','));
+  rows.push('', q(NAMES[currentReportTab] + ' | ' + range()[2] + ' | Method: ' + repPay), q(repTotals));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\r\n')], {type:'text/csv;charset=utf-8'}));
+  a.download = `${currentReportTab}_report_${getTodayISO()}.csv`; a.click();
+};
+$('r-pdf').onclick = () => {
+  renderReports();
+  document.querySelector('#sec-reports .print-head').innerHTML = `<h2>JUNAID PETS CLINIC</h2><p>Adjacent to Leopard Courier Near Gol Chakkar Hall Road, Sahiwal | 0306-4629198</p><h3>${NAMES[currentReportTab]}</h3><p>Period: ${range()[2]} | Method: ${repPay}</p>`;
+  document.body.classList.add('printing-report'); window.print();
+};
+addEventListener('afterprint', () => document.body.classList.remove('printing-report'));
+renderReports(); renderTracking(); refreshAllUI();
+</script>
+<style>
+#pay-trk{margin:0 0 8px}#rbar>.pill-btn[data-p]{margin-right:2px}
+.status-pill.pm-cash{background:#047857!important;color:#fff!important}.status-pill.pm-online{background:#1D4ED8!important;color:#fff!important}
+#btn-payment-method[data-m=Cash]{background:#059669!important;border-color:#34D399!important;color:#fff!important}#btn-payment-method[data-m=Online]{background:#1D4ED8!important;border-color:#60A5FA!important;color:#fff!important}
+body:not(#_) :is(.btn,.pill-btn,.nav-btn,.status-pill,.badge){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transform:translateZ(0)}
+body:not(#_) :is(.btn.btn-primary,.pill-btn.active,.nav-btn.active){background:linear-gradient(180deg,#3B82F6 0%,#1D4ED8 100%) #1D4ED8!important;border:1px solid #60A5FA!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 6px rgba(15,23,42,.45)!important;color:#fff!important;font-weight:700;letter-spacing:.2px}
+body:not(#_) :is(.btn.btn-emerald,.btn.remind,.status-pill.st-paid.st-paid,.sidebar .badge:not(.badge-danger),.btn.btn-accent.remind){background:linear-gradient(180deg,#10B981 0%,#059669 100%) #059669!important;border:1px solid #34D399!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 2px 6px rgba(15,23,42,.45)!important;color:#fff!important;font-weight:700}
+body:not(#_) .btn.btn-danger.btn-danger{background:linear-gradient(180deg,#EF4444 0%,#B91C1C 100%) #B91C1C!important;border:1px solid #F87171!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 6px rgba(15,23,42,.4)!important;color:#fff!important}
+body.dark:not(#_) :is(.btn.btn-outline,.pill-btn:not(.active)){background:#1E293B!important;border:1px solid #475569!important;color:#F8FAFC!important;box-shadow:none!important}
+body.dark:not(#_) :is(.btn.btn-outline,.pill-btn:not(.active)):hover{background:#334155!important;border-color:#64748B!important}
+body:not(#_) .btn:hover{filter:brightness(1.08)}
+</style>
+<script>
+(() => {
+  const sec = $('sec-billing'), form = $('billing-form');
+  const sug = Object.assign(document.createElement('div'), {id: 'kb-sug'}); document.body.appendChild(sug);
+  let cur = null, items = [], idx = -1, quiet = false;
+  const vis = el => el.offsetParent !== null && !el.disabled && el.type !== 'hidden';
+  const fields = () => [...form.querySelectorAll('input,select,#btn-consult-toggle')].filter(vis);
+  const focusEl = el => { if (el) { el.focus(); if (el.select && el.type !== 'email') el.select(); } return el; };
+  const sugOpen = () => sug.style.display === 'block';
+  const closeSug = () => { sug.style.display = 'none'; cur = null; idx = -1; };
+  const paint = () => { [...sug.children].forEach((c, k) => c.classList.toggle('on', k === idx)); sug.children[idx]?.scrollIntoView({block: 'nearest'}); };
+  function openSug(el, all) {
+    const q = el.value.trim().toLowerCase();
+    const opts = [...document.querySelectorAll(`#${el.dataset.dl} option`)].map(o => o.value);
+    items = [...new Set(opts)].filter(v => all || !q || (v.toLowerCase().includes(q) && v.toLowerCase() !== q)).sort((x, y) => (y.toLowerCase().startsWith(q) - x.toLowerCase().startsWith(q))).slice(0, 8);
+    if (!items.length) return closeSug();
+    cur = el; idx = -1;
+    sug.innerHTML = items.map((v, k) => `<div data-k="${k}"></div>`).join(''); [...sug.children].forEach((c, k) => c.textContent = items[k]);
+    const r = el.getBoundingClientRect(); Object.assign(sug.style, {display: 'block', left: r.left + 'px', top: r.bottom + 2 + 'px', width: r.width + 'px'});
+  }
+  function pick(k) {
+    const el = cur, v = items[k]; if (!el || v == null) return; quiet = true; closeSug(); el.value = v;
+    el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); quiet = false;
+    focusEl(el.id === 'bill-treatment-name' ? $('bill-treatment-amount') : move(el, 1));
+  }
+  function move(el, d) { const f = fields(), i = f.indexOf(el); return f[i + d] || el; }
+  sug.addEventListener('mousedown', e => { e.preventDefault(); const c = e.target.closest('[data-k]'); if (c) pick(+c.dataset.k); });
+  const row = el => el.closest('.med-row,.acc-row');
+  const rowsAll = () => [...document.querySelectorAll('.med-row,.acc-row')];
+  const nameOf = r => r.querySelector('.m-name,.a-name');
+  const ensure = (cls, add) => { if (!document.querySelector(cls)) add(); const el = [...document.querySelectorAll(cls)].find(vis); if (!el) showToast('That section is hidden in this billing mode'); return el; };
+
+  document.addEventListener('focusin', e => {
+    const el = e.target;
+    if (el.matches('#sec-billing input[list]')) { el.dataset.dl = el.getAttribute('list'); el.removeAttribute('list'); el.autocomplete = 'off'; }
+    if (sec.contains(el) && el.type === 'number') setTimeout(() => el.select(), 0);
+  });
+  document.addEventListener('input', e => { if (!quiet && e.target.dataset?.dl) openSug(e.target); });
+  document.addEventListener('focusout', e => { if (e.target === cur) closeSug(); });
+  document.addEventListener('scroll', closeSug, true);
+
+  document.addEventListener('keydown', e => {
+    const el = e.target, k = e.key, open = $('receipt-modal').classList.contains('open');
+    const wa = $('wa');
+    if (wa) {
+      const bs = [...wa.querySelectorAll('a[href],button')], n = bs.indexOf(document.activeElement);
+      if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); bs[(n + (k === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length].focus(); }
+      else if (k === 'Escape') { e.preventDefault(); wa.remove(); }
+      return;
+    }
+    if (open) {
+      const press = fn => { e.preventDefault(); document.querySelector(`#receipt-modal [onclick*="${fn}"]`)?.click(); };
+      const key = k.toLowerCase();
+      if ((e.ctrlKey || e.altKey) && key === 'p') press('printReceipt');
+      else if (e.ctrlKey && key === 's') press('saveReceiptAsImage');
+      else if ((e.ctrlKey || e.altKey) && key === 'w') press('shareWhatsApp');
+      else if (k === 'Escape') { closeModal('receipt-modal'); setTimeout(() => focusEl(fields()[0]), 50); }
+      return;
+    }
+    if (!sec.classList.contains('active')) return;
+    if (e.ctrlKey && !e.altKey && k.toLowerCase() === 'f') { e.preventDefault(); return document.querySelector('#sec-billing [onclick*="fillFullPayment"]')?.click(); }
+    if (e.ctrlKey && !e.altKey && k.toLowerCase() === 'g') { e.preventDefault(); return $('btn-payment-method').click(); }
+    if (k === 'Escape' && sugOpen()) { e.preventDefault(); e.stopPropagation(); return closeSug(); }
+    const jump = {'1': () => fields()[0], '2': () => vis($('bill-treatment-name')) ? $('bill-treatment-name') : (showToast('Treatment is hidden in this mode'), null),
+      '3': () => ensure('.m-name', addMedicineRow), '4': () => ensure('.a-name', addAccessoryRow), '5': () => $('bill-discount-pct')};
+    if (e.altKey && jump[k]) { e.preventDefault(); return focusEl(jump[k]()); }
+    if (e.ctrlKey && k === 'Enter') { e.preventDefault(); return focusEl($('bill-discount-pct')); }
+    if (e.altKey && k.toLowerCase() === 'e') { e.preventDefault(); const r = rowsAll().find(x => vis(nameOf(x))); return r ? focusEl(nameOf(r)) : showToast('No medicine/accessory rows yet'); }
+    if (e.altKey && (k === 'ArrowUp' || k === 'ArrowDown') && row(el)) {
+      e.preventDefault(); const rs = rowsAll(), n = rs[rs.indexOf(row(el)) + (k === 'ArrowDown' ? 1 : -1)]; return n && focusEl(n.querySelector(`.${el.className.split(' ')[0]}`)); }
+    if (e.ctrlKey && k === 'Delete' && row(el)) {
+      e.preventDefault(); const rs = rowsAll(), i = rs.indexOf(row(el)); row(el).querySelector('.btn-danger').click();
+      const n = rowsAll()[Math.min(i, rowsAll().length - 1)]; return n && focusEl(nameOf(n)); }
+    if (!form.contains(el) || !el.matches('input,select,#btn-consult-toggle')) return;
+    if (k === 'ArrowRight' && el === cur && sugOpen()) return closeSug();
+    if (el === cur && sugOpen() && (k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); idx = (idx + (k === 'ArrowDown' ? 1 : -1) + items.length) % items.length; return paint(); }
+    if (el.dataset.dl && !sugOpen() && k === 'ArrowDown') { e.preventDefault(); return openSug(el, true); }
+    if (k === 'Enter' && el === cur && sugOpen() && !e.shiftKey && idx >= 0) { e.preventDefault(); return pick(idx); }
+    if (el.matches('.m-qty,.a-qty') && (k === 'ArrowUp' || k === 'ArrowDown')) {
+      e.preventDefault(); el.value = Math.max(1, (parseInt(el.value) || 1) + (k === 'ArrowUp' ? 1 : -1));
+      el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); return; }
+    if (k !== 'Enter') return;
+    e.preventDefault(); closeSug();
+    if (e.shiftKey) return focusEl(move(el, -1));
+    if (el.id === 'bill-paid-amount') return form.requestSubmit();
+    if (el.matches('.m-amt,.a-amt')) {
+      const isM = el.classList.contains('m-amt'), rs = [...document.querySelectorAll(isM ? '.med-row' : '.acc-row')], r = row(el);
+      if (r === rs[rs.length - 1] && nameOf(r).value.trim()) { (isM ? addMedicineRow : addAccessoryRow)(); return focusEl([...document.querySelectorAll(isM ? '.m-name' : '.a-name')].pop()); }
+    }
+    focusEl(move(el, 1));
+  }, true);
+})();
+</script>
+<style>
+#sec-billing :is(input,select,#btn-consult-toggle,#btn-payment-method):focus{outline:3px solid #38bdf8;outline-offset:1px;box-shadow:0 0 0 5px rgba(56,189,248,.25)}
+#wa :is(a,button):focus{outline:3px solid #38bdf8;outline-offset:2px}
+#kb-sug{display:none;position:fixed;z-index:9997;max-height:260px;overflow:auto;background:#fff;color:#0f172a;border:1px solid #93c5fd;border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.3);padding:4px}
+#kb-sug div{padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}#kb-sug div:hover,#kb-sug div.on{background:#2563eb;color:#fff}
+body.dark #kb-sug{background:#162032;color:#f8fafc;border-color:#334155}
+</style>
+<script>
+(() => {
+  const sb = document.querySelector('.sidebar'), mainEl = document.querySelector('.main');
+  let kbMode = true, lastFocus = null;
+  addEventListener('mousedown', () => kbMode = false, true);
+  const theme = $('theme'); theme.tabIndex = 0;
+  const vis = el => el.offsetParent !== null && !el.disabled && el.type !== 'hidden' && el.getAttribute('tabindex') !== '-1';
+  const side = () => [...sb.querySelectorAll('.nav-btn'), theme].filter(vis);
+  const activeSide = () => sb.querySelector('.nav-btn.active') || side()[0];
+  const CLICK = 'button,a[href],[onclick],.link,[role=button],[tabindex="0"]';
+  const MARK = '.link,[onclick],[role=button],[data-r],[data-p],[data-tab],label:has(input[type=file]),div:not(tbody *),span:not(tbody *),li';
+  const markAll = () => {
+    mainEl.querySelectorAll('[data-kb]').forEach(e => { if (e.parentElement.closest(CLICK)) { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('data-kb'); } });
+    mainEl.querySelectorAll(MARK).forEach(e => {
+      if (e.matches('button,a[href],input,select,textarea,[tabindex]') || !vis(e) || e.parentElement.closest(CLICK)) return;
+      if (e.matches('.link,[onclick],[role=button],[data-r],[data-p],[data-tab],label') || (!e.querySelector('button,input,select,a[href]') && getComputedStyle(e).cursor === 'pointer')) { e.tabIndex = 0; e.setAttribute('role', 'button'); e.dataset.kb = 1; }
+    });
+  };
+  let raf = 0; new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(markAll); }).observe(mainEl, {childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style']}); markAll();
+  const openModal = () => [...document.querySelectorAll('.modal-backdrop.open')].pop();
+  const typing = el => el.matches('textarea,select,input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=file])');
+  const dash = () => $('sec-dashboard').classList.contains('active');
+  const items = root => [...root.querySelectorAll('button,a[href],input,select,textarea,[tabindex="0"]')].filter(vis).filter(e => dash() || !e.closest('.clinic-banner'));
+  const cx = r => r.left + r.width / 2, cy = r => r.top + r.height / 2;
+  function spatial(el, dir, pool) {
+    const a = el.getBoundingClientRect(); let best = null, bs = 1e9;
+    pool.forEach(c => {
+      if (c === el || el.contains(c) || c.contains(el)) return;
+      const b = c.getBoundingClientRect(), dx = cx(b) - cx(a), dy = cy(b) - cy(a);
+      let s;
+      if (dir === 'ArrowRight' || dir === 'ArrowLeft') { if ((dir === 'ArrowRight' ? dx : -dx) < 2 || Math.abs(dy) > Math.max(a.height, b.height) * 0.7) return; s = Math.abs(dx) + Math.abs(dy) * 3; }
+      else { if ((dir === 'ArrowDown' ? dy : -dy) < 2 || (Math.abs(dy) < Math.min(a.height, b.height) * 0.5)) return; s = Math.abs(dy) + Math.abs(dx) * 2; }
+      if (s < bs) { bs = s; best = c; }
+    });
+    return best;
+  }
+  const byText = (root, re) => [...root.querySelectorAll('button')].find(b => re.test(b.textContent));
+  const entry = () => {
+    const pick = sel => document.querySelector(sel);
+    if ($('sec-tracking').classList.contains('active')) return pick('#pay-trk [data-p=All]');
+    if ($('sec-reports').classList.contains('active')) return pick('#rbar [data-p=All]');
+    return items(mainEl).sort((a, b) => { const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); return (Math.round(x.top / 12) - Math.round(y.top / 12)) || (x.left - y.left); })[0];
+  };
+  const override = (el, k) => {
+    const T = $('sec-tracking'); if (!T.classList.contains('active')) return null;
+    const csv = byText(T, /Download CSV/), online = $('pay-trk').querySelector('[data-p=Online]');
+    if (k === 'ArrowUp' && el.closest('tbody tr') && !el.closest('tbody tr').previousElementSibling && !el.previousElementSibling && T.contains(el)) return $('trk-to');
+    if (el === online && k === 'ArrowRight') return csv;
+    if (el === csv && k === 'ArrowLeft') return online;
+    return ({'trk-month': {ArrowDown: 'trk-from', ArrowUp: 'trk-all'}, 'trk-from': {ArrowDown: 'trk-to', ArrowUp: 'trk-month'}, 'trk-to': {ArrowUp: 'trk-from'}}[el.id] || {})[k] && $(({'trk-month': {ArrowDown: 'trk-from', ArrowUp: 'trk-all'}, 'trk-from': {ArrowDown: 'trk-to', ArrowUp: 'trk-month'}, 'trk-to': {ArrowUp: 'trk-from'}})[el.id][k]);
+  };
+  const go = el => { if (el) { kbMode = true; el.focus(); } return !!el; };
+  const state = () => document.querySelector('#wa,#kb-sug[style*="block"]');
+
+  addEventListener('keydown', e => {
+    const shiftJump = e.shiftKey && e.key.startsWith('Arrow');
+    if (shiftJump) { const sg = $('kb-sug'); if (sg) sg.style.display = 'none'; }
+    if (e.altKey || e.ctrlKey || e.metaKey || $('wa') || (!shiftJump && state())) return;
+    const el = document.activeElement, k = e.key, arrow = k.startsWith('Arrow'), modal = openModal();
+    if (arrow || k === 'Escape') kbMode = true;
+    if (k === 'Escape') {
+      if (modal) { if (modal.id !== 'receipt-modal') { e.preventDefault(); closeModal(modal.id); } return; }
+      if (!sb.contains(el)) { e.preventDefault(); go(activeSide()); }
+      return;
+    }
+    if (!arrow && k !== 'Enter' && k !== ' ') return;
+    if (el && typing(el) && !shiftJump && !((k === 'ArrowUp' || k === 'ArrowDown') && el.matches('input:is([type=text],[type=search],[type=email],[type=tel],[type=password],:not([type]))') && !el.list && !el.dataset.dl && !el.closest('#billing-form'))) return;
+    if (!arrow) {
+      if (el === theme) { e.preventDefault(); theme.querySelector('input').click(); }
+      else if (el && el.matches('[role=button]')) { e.preventDefault(); el.click(); }
+      return;
+    }
+    e.preventDefault();
+    if (modal) { const pool = items(modal); return go(spatial(el, k, pool) || (!pool.includes(el) ? pool[0] : null)); }
+    if (!el || el === document.body) return go(activeSide());
+    if (sb.contains(el)) {
+      const s = side(), i = s.indexOf(el);
+      if (k === 'ArrowDown' || k === 'ArrowUp') { const n = s[(i + (k === 'ArrowDown' ? 1 : -1) + s.length) % s.length]; go(n); if (n.classList.contains('nav-btn')) n.click(); }
+      else if (k === 'ArrowRight') go(entry());
+      return;
+    }
+    if (!mainEl.contains(el)) return;
+    const ov = override(el, k); if (ov) return go(ov);
+    const next = spatial(el, k, items(mainEl));
+    if (next) go(next); else if (k === 'ArrowLeft') go(activeSide());
+  }, true);
+
+  document.addEventListener('focusin', e => { document.querySelectorAll('.kb-focus').forEach(x => x.classList.remove('kb-focus')); if (kbMode) e.target.classList.add('kb-focus'); });
+  document.addEventListener('focusout', e => e.target.classList.remove('kb-focus'));
+  document.querySelectorAll('.modal-backdrop').forEach(m => new MutationObserver(() => {
+    if (m.classList.contains('open')) { lastFocus = lastFocus || document.activeElement; setTimeout(() => { if (kbMode) go(items(m)[0]); }, 60); }
+    else { const f = lastFocus; lastFocus = null; setTimeout(() => { if (f && !$('sec-billing').classList.contains('active') && document.contains(f)) go(f); }, 90); }
+  }).observe(m, {attributes: true, attributeFilter: ['class']}));
+  go(activeSide());
+  window.kbNav = {spatial, items, mainEl, vis};
+})();
+</script>
+<style>
+body:not(#_) .kb-focus,body:not(#_) :is(button,a,[tabindex],input,select,summary):focus-visible{outline:2px solid #3b82f6!important;outline-offset:1px!important;box-shadow:0 0 0 3px rgba(59,130,246,.35)!important}
+body:not(#_) .sidebar .kb-focus,body:not(#_) .sidebar :is(button,[tabindex]):focus-visible{outline:2px solid #60a5fa!important;outline-offset:-2px!important;box-shadow:none!important}
+body:not(#_) .sidebar .nav-btn.active.kb-focus,body:not(#_) .sidebar .nav-btn.active:focus-visible{outline:none!important;box-shadow:none!important}
+.sidebar #theme.kb-focus{border-radius:12px}
+</style>
+<script>
+addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const el = document.activeElement, modal = document.querySelector('.modal-backdrop.open');
+  if (!el || !el.matches('input,select') || el.closest('#billing-form,#wa,#kb-sug') || /^(file|button|submit)$/.test(el.type) || (modal && modal.id === 'receipt-modal')) return;
+  const root = modal || document.querySelector('.section.active') || document.querySelector('.main');
+  if (!root.contains(el)) return;
+  if (el.list && el.value && [...el.list.options].some(o => o.value.toLowerCase().includes(el.value.toLowerCase()) && o.value !== el.value)) return;
+  const vis = x => x.offsetParent !== null && !x.disabled && x.type !== 'hidden';
+  const form = el.closest('form'), dash = $('sec-dashboard').classList.contains('active');
+  const list = [...(form || root).querySelectorAll(form || modal ? 'input,select' : 'button,a[href],input,select,[tabindex="0"]')].filter(vis).filter(x => !/^(file|button|submit)$/.test(x.type)).filter(x => dash || !x.closest('.clinic-banner'));
+  const i = list.indexOf(el), n = list[i + (e.shiftKey ? -1 : 1)];
+  e.preventDefault(); e.stopPropagation();
+  if (n) { n.focus(); if (n.select && /text|number|search|email|tel|password/.test(n.type || '')) n.select(); return; }
+  if (e.shiftKey) return;
+  if (form) form.requestSubmit();
+  else if (modal) [...modal.querySelectorAll('.btn-primary,.btn-emerald')].find(vis)?.click();
+}, true);
+</script>
+<script>
+function openVisitDetails(id) {
+  const inv = db.invoices.find(x => x.id === id); if (!inv) return;
+  const pat = db.patients.find(p => p.id === inv.patient_id) || {}, own = db.owners.find(o => o.id === inv.owner_id) || {};
+  const esc = v => String(v == null || v === '' ? '-' : v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const R = n => 'Rs. ' + Number(n || 0).toLocaleString(), sum = l => (l || []).reduce((t, x) => t + x.amount, 0);
+  const grid = rows => `<div class="vd-grid">${rows.map(([k, v]) => `<div><div class="vd-k">${k}</div><div class="vd-v">${esc(v)}</div></div>`).join('')}</div>`;
+  const sec = (t, h) => `<div class="vd-sec"><div class="vd-h">${t}</div>${h}</div>`;
+  const list = (l, nm) => (l || []).length ? `<table class="vd-t"><tr><th>${nm}</th><th>Qty</th><th>Amount</th></tr>${l.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.qty)}</td><td>${R(x.amount)}</td></tr>`).join('')}</table>` : '<div class="vd-v">-</div>';
+  const mode = {clinical: 'Full Clinic Visit', 'med-only': 'Medicine Only', 'acc-only': 'Accessories Only', 'med-acc': 'Medicines + Accessories'}[inv.mode] || inv.mode;
+  $('vd-title').textContent = 'Visit Details \u2014 ' + inv.id;
+  $('vd-body').innerHTML =
+    sec('Visit & Invoice Info', grid([['Invoice #', inv.id], ['Date & Time', inv.date + ' ' + (inv.time || '')], ['Doctor Name (Attended By)', inv.doctor_name], ['Payment Status', inv.status], ['Payment Method', payLabel(inv)], ['Bill Type', mode]])) +
+    sec('Pet & Owner Info', grid([['Pet ID', inv.patient_id], ['Pet Name', inv.pet_name], ['Species / Breed', [inv.pet_species || pat.species, inv.pet_breed || pat.breed].filter(Boolean).join(' / ')], ['Gender / Age', [pat.gender, pat.age].filter(Boolean).join(' / ')], ['Owner Name', inv.owner_name], ['Contact Number', inv.owner_phone], ['Address', own.address], ['Email', inv.owner_email || own.email]])) +
+    sec('Clinical & Treatment Details', grid([['Treatment / Checkup', inv.treatment_name], ['Treatment Description', inv.treatment_desc], ['Consultation', inv.consultation_fee > 0 ? 'Charged ' + R(inv.consultation_fee) : 'Not charged'], ['Symptoms', inv.symptoms], ['Diagnosis', inv.diagnosis], ['Internal Notes', inv.notes]])) +
+    sec('Itemized Breakdown', '<div class="vd-k">Medicines</div>' + list(inv.medicines, 'Medicine') + '<div class="vd-k" style="margin-top:8px;">Accessories</div>' + list(inv.accessories, 'Accessory') + '<div class="vd-k" style="margin-top:8px;">Services</div>' + grid([['Consultation', inv.consultation_fee > 0 ? R(inv.consultation_fee) : '-'], [inv.treatment_name || 'Treatment', inv.treatment_amount > 0 ? R(inv.treatment_amount) : '-']])) +
+    sec('Financial Summary', grid([['Consultation Fee', R(inv.consultation_fee)], ['Treatment Fee', R(inv.treatment_amount)], ['Medicines Total', R(sum(inv.medicines))], ['Accessories Total', R(sum(inv.accessories))], ['Confess (' + (inv.discount_pct || 0) + '%)', R(inv.discount_amount)], ['Total Billed', R(inv.total_amount)], ['Amount Received', R(inv.paid_amount)], ['Pending Balance / Due', R(inv.remaining_amount)]]));
+  [...$('vd-body').querySelectorAll('.vd-k')].find(k => k.textContent === 'Payment Status')?.nextElementSibling.classList.add('status-pill', 'st-' + String(inv.status).toLowerCase());
+  $('vd-receipt').onclick = () => { closeModal('visitDetailsModal'); openReceipt(id); };
+  $('visitDetailsModal').classList.add('open');
+}
+</script>
+<style>
+#visitDetailsModal .modal-box{overflow-y:auto}
+.vd-sec{border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0}
+.vd-h{font-weight:800;margin-bottom:8px;color:var(--text)}
+.vd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.vd-k{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.vd-v{font-weight:700;color:var(--text);word-break:break-word}
+.vd-t{width:100%;border-collapse:collapse;margin-top:4px}.vd-t th,.vd-t td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--border);font-size:13px}
+</style>
+<style>
+#visitDetailsModal .modal-box{padding:22px 24px;overflow-y:auto;scrollbar-width:thin}
+#visitDetailsModal .modal-box::-webkit-scrollbar{width:8px}
+#visitDetailsModal #vd-title{position:sticky;top:-22px;z-index:3;margin:-22px -24px 14px;padding:16px 24px;font-size:18px;font-weight:800;border-bottom:1px solid transparent}
+#visitDetailsModal .vd-sec{border-radius:10px;padding:14px 16px}
+#visitDetailsModal .vd-h{font-size:15.5px;font-weight:800}
+#visitDetailsModal .vd-v{font-weight:600}
+#visitDetailsModal .vd-t{border-collapse:separate;border-spacing:0}
+#visitDetailsModal .vd-t th,#visitDetailsModal .vd-t td{padding:7px 10px}
+/* light */
+body:not(.dark):not(#_) #visitDetailsModal .modal-box{background:#ffffff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid #cbd5e1!important;box-shadow:0 20px 50px rgba(15,23,42,.25)!important;scrollbar-color:#94a3b8 #f1f5f9}
+body:not(.dark):not(#_) #visitDetailsModal .modal-box::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:8px}
+body:not(.dark):not(#_) #visitDetailsModal #vd-title{background:#ffffff;color:#0f172a!important;border-bottom-color:#e2e8f0}
+body:not(.dark):not(#_) #visitDetailsModal .vd-sec{background:#f8fafc!important;border:1px solid #e2e8f0!important}
+body:not(.dark):not(#_) #visitDetailsModal .vd-h{color:#0f172a!important}
+body:not(.dark):not(#_) #visitDetailsModal .vd-k{color:#475569!important}
+body:not(.dark):not(#_) #visitDetailsModal .vd-v{color:#0f172a}
+body:not(.dark):not(#_) #visitDetailsModal .vd-t th{background:#f1f5f9!important;color:#0f172a!important;border-bottom:1px solid #e2e8f0!important}
+body:not(.dark):not(#_) #visitDetailsModal .vd-t td{background:#ffffff!important;color:#0f172a!important;border-bottom:1px solid #e2e8f0!important}
+/* dark */
+body.dark:not(#_) #visitDetailsModal .modal-box{background:#0f172a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid #334155!important;box-shadow:0 20px 50px rgba(0,0,0,.55)!important;scrollbar-color:#475569 #0f172a}
+body.dark:not(#_) #visitDetailsModal .modal-box::-webkit-scrollbar-thumb{background:#475569;border-radius:8px}
+body.dark:not(#_) #visitDetailsModal #vd-title{background:#0f172a;color:#f8fafc!important;border-bottom-color:#334155}
+body.dark:not(#_) #visitDetailsModal .vd-sec{background:#1e293b!important;border:1px solid #334155!important}
+body.dark:not(#_) #visitDetailsModal .vd-h{color:#f8fafc!important}
+body.dark:not(#_) #visitDetailsModal .vd-k{color:#94a3b8!important}
+body.dark:not(#_) #visitDetailsModal .vd-v{color:#f1f5f9}
+body.dark:not(#_) #visitDetailsModal .vd-t th{background:#1e293b!important;color:#f1f5f9!important;border-bottom:1px solid #334155!important}
+body.dark:not(#_) #visitDetailsModal .vd-t td{background:#0f172a!important;color:#f1f5f9!important;border-bottom:1px solid #334155!important}
+#visitDetailsModal .vd-v.status-pill{display:inline-block;width:fit-content;padding:3px 14px}
+</style>
+</body>
+</html>
